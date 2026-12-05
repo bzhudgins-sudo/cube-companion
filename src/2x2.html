@@ -1,0 +1,65 @@
+<main data-sections>
+<h1>2x2 Guide</h1>
+<p class="lead">The 2x2 is a 3x3 with only the corners. It looks easier, and it is, but it has its own tricks. This page teaches the <strong>Ortega</strong> method: one face, then orient the top, then fix both layers at once. Most people averaging under 10 seconds use it or something like it.</p>
+<p>Want to figure it out yourself first? Every step below is hidden until you tap <em>Reveal</em>. Start with the small hints and only open the full step if you're stuck. Your Warrior 2x2 has no centres, so <strong>no colour is "fixed"</strong>: you decide where each colour goes by looking at the pieces you've already solved.</p>
+
+<h2 id="notation" data-short="Notation" data-nogate>Notation</h2>
+<p>The moves are the same as on a 3x3: <code>R</code>, <code>U</code>, <code>F</code>, <code>L</code>, <code>D</code>, <code>B</code> turn a face clockwise (as if you were looking at it), <code>'</code> means anticlockwise, and <code>2</code> means a half turn. Because a 2x2 has no middle layer, <code>R</code> and <code>L'</code> do the same thing to the shape of the puzzle; they only differ in how you're holding it. Official scrambles only use <code>R</code>, <code>U</code> and <code>F</code>. See the <a href="notation.html">Notation page</a> for pictures of every move.</p>
+<p>In the pictures, the top colour is white and the bottom is yellow, with green in front. Ortega works with any first colour, so if you start with a different one, just swap colours in your head.</p>
+
+<h2 id="face" data-short="1 · First face">Step 1 – One face</h2>
+<p>Goal: make one face a single colour. The side colours <strong>don't need to match</strong> yet; Ortega fixes those at the end.</p>
+<div class="gate" id="g-222-face">
+<div class="hint" data-label="Hint 1: where to start"><p>Pick the colour that already has the most pieces together (often two or three corners). Hold that face on the bottom so you can see the pieces you still need on top.</p></div>
+<div class="hint" data-label="Hint 2: the corner trick"><p>To drop a corner from the top into the bottom spot under it, hold it at front-right-top over the empty spot and repeat <code>R U R' U'</code> until the colour faces down. It never breaks the other bottom corners, it just takes a few goes.</p></div>
+<div class="hint" data-label="Show the full step">
+<p>Hold your colour on the bottom. Find a top corner with that colour, turn <code>U</code> until it is above an empty bottom spot, then turn the whole puzzle so the spot is front-right. Repeat <code>R U R' U'</code> until it drops in with the right colour facing down. That's at most 5 repeats. Do the same for every corner until the bottom face is done.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="222" data-alg="R U R' U'" data-show="has:D" data-caption="Yellow facing right: one go"></div>
+<div class="pz" data-puzzle="222" data-alg="R U R' U' R U R' U' R U R' U'" data-show="has:D" data-caption="Yellow facing up: three goes (fewer once you know the shortcuts)"></div>
+</div>
+<p>When you get quicker, plan the whole face during inspection. Most first faces take 4 to 6 moves.</p>
+</div>
+</div>
+
+<h2 id="oll" data-short="2 · Orient top">Step 2 – Make the top one colour (OLL)</h2>
+<p>Goal: turn the top face all one colour without breaking the bottom face. There are exactly seven cases. Name them by looking at how many top-colour stickers are already on top.</p>
+<div class="gate" id="g-222-oll">
+<div class="hint" data-label="Hint 1: one alg gets you started"><p>If you only learn one, learn the <strong>Sune</strong>: <code>R U R' U R U2 R'</code>. From any top, doing Sune and looking again will eventually get you there. It only ever moves the top layer.</p></div>
+<div class="hint" data-label="Hint 2: how to hold each case"><p>With one corner already right (top colour up), hold it at front-left. Then if the top colour on the front-right corner faces the front, it's Sune; if it faces right, it's Antisune. With no corners right, look for the two "headlights" stickers on one side and hold them on the left.</p></div>
+<div class="hint" data-label="Show all seven algorithms">
+<p>Grey stickers aren't top-coloured. Each picture shows the case the algorithm solves; tap the moves to watch it work.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="222" data-alg="R U R' U R U2 R'" data-show="only:U" data-label="Sune" data-caption="One corner right (turn U to match the picture)"></div>
+<div class="pz" data-puzzle="222" data-alg="R' U' R U' R' U2 R" data-show="only:U" data-label="Antisune" data-caption="One corner right, the mirror of Sune"></div>
+<div class="pz" data-puzzle="222" data-alg="R2 U2 R U2 R2" data-show="only:U" data-label="H" data-caption="None right, two pairs of headlights"></div>
+<div class="pz" data-puzzle="222" data-alg="F R U R' U' R U R' U' F'" data-show="only:U" data-label="Pi" data-caption="None right, one pair of headlights"></div>
+<div class="pz" data-puzzle="222" data-alg="F R U R' U' F'" data-show="only:U" data-label="U" data-caption="2 right side by side, both others facing front"></div>
+<div class="pz" data-puzzle="222" data-alg="R U R' U' R' F R F'" data-show="only:U" data-label="T" data-caption="2 right side by side, others facing out sideways"></div>
+<div class="pz" data-puzzle="222" data-alg="F R' F' R U R U' R'" data-show="only:U" data-label="L" data-caption="2 right in opposite corners"></div>
+</div>
+<p class="muted">Every one of these was checked by computer: it moves only the top layer and leaves the top all one colour.</p>
+</div>
+</div>
+
+<h2 id="pbl" data-short="3 · Both layers">Step 3 – Fix both layers (PBL)</h2>
+<p>Goal: put the corners of both layers in the right places, so the sides match too. Look at each layer: either it is already solved (all four sides match), it has <strong>one matching side</strong> ("headlights", an adjacent swap), or <strong>no matching side</strong> (a diagonal swap).</p>
+<div class="gate" id="g-222-pbl">
+<div class="hint" data-label="Hint 1: just one layer wrong"><p>If only the top is wrong, it's like the 3x3's last step: hold the headlights in the right spot and do a T-perm. If only the bottom is wrong, flip the puzzle over (<code>x2</code>) and treat it as the top.</p></div>
+<div class="hint" data-label="Hint 2: both layers wrong"><p>There are three ways both layers can be wrong: both adjacent, both diagonal, or one of each. The diagonal/diagonal case is only three moves.</p></div>
+<div class="hint" data-label="Show all five algorithms">
+<p>Turn <code>U</code> and <code>D</code> until your puzzle matches one of the pictures (the side with matching colours is where the picture shows it), then do that algorithm.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="222" data-alg="R U R' U' R' F R2 U' R' U' R U R' F'" data-view="iso" data-label="Top adjacent (T-perm)" data-caption="Hold the headlights as in the picture"></div>
+<div class="pz" data-puzzle="222" data-alg="F R U' R' U' R U R' F' R U R' U' R' F R F'" data-label="Top diagonal (Y-perm)" data-caption="No matching side on top"></div>
+<div class="pz" data-puzzle="222" data-alg="R2 U' B2 U2 R2 U' R2" data-view="ud" data-size="80" data-label="Both adjacent" data-caption="Headlights on both layers, held as shown"></div>
+<div class="pz" data-puzzle="222" data-alg="R U' R F2 R' U R'" data-view="ud" data-size="80" data-label="Adjacent + diagonal" data-caption="Top headlights held as shown, bottom diagonal"></div>
+<div class="pz" data-puzzle="222" data-alg="R2 F2 R2" data-view="ud" data-size="80" data-label="Both diagonal" data-caption="No matching sides anywhere"></div>
+</div>
+<p>If the bottom is the adjacent one and the top is diagonal, do <code>x2</code> first so the adjacent layer is on top, then use <em>Adjacent + diagonal</em>. After PBL you may need a final <code>U</code> turn.</p>
+</div>
+</div>
+
+<h2 id="next" data-short="Next" data-nogate>Getting faster</h2>
+<p>Once Ortega is automatic, look ahead during the first face so you can start OLL without pausing. Practise with the <a href="timer.html#222">2x2 timer</a>, which uses random-state scrambles like official competitions. The next method after Ortega is <strong>CLL</strong>, which solves the whole top in one alg once the bottom layer is fully solved.</p>
+</main>

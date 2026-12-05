@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Puzzles · Cube Companion</title>
+<meta name="description" content="Guides and timers for 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 and Megaminx.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cube Companion">
+<link rel="stylesheet" href="css/app.css?v=ed935d94">
+<script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/cube-core.js?v=ed935d94" defer></script>
+<script src="js/cube-svg.js?v=ed935d94" defer></script>
+<script src="js/cube3d.js?v=ed935d94" defer></script>
+<script src="js/app.js?v=ed935d94" defer></script>
+<script src="js/gates.js?v=ed935d94" defer></script>
+<script src="js/puzzles/geo.js?v=ed935d94" defer></script>
+<script src="js/puzzles/defs.js?v=ed935d94" defer></script>
+<script src="js/puzzles/sq1.js?v=ed935d94" defer></script>
+<script src="js/puzzle-ui.js?v=ed935d94" defer></script>
+</head>
+<body class="page-puzzles">
+<main>
+<h1>My Puzzles</h1>
+<p class="lead">Guides and timers for the puzzles in your collection. Each guide hides its steps until you ask for them, so you can try solving on your own first.</p>
+
+<div class="card setting-row">
+<label class="switch"><input type="checkbox" data-spoiler-setting> Show every step without hiding (turns off spoiler protection on all guides)</label>
+</div>
+
+<div class="puzzle-cards">
+<section class="card puzzle-card"><div class="pc-pic"><div class="pz" data-puzzle="333" data-size="110"></div></div>
+<h3>3x3</h3><p class="pc-model">QiYi Warrior M</p>
+<p>Your main event. Beginner's method, full CFOP and every algorithm.</p>
+<div class="pc-links"><a class="btn small" href="index.html">Beginner</a><a class="btn small" href="speedcubing.html">CFOP</a><a class="btn small" href="timer.html#333">Timer</a></div></section>
+
+<section class="card puzzle-card"><div class="pc-pic"><div class="pz" data-puzzle="222" data-size="110"></div></div>
+<h3>2x2</h3><p class="pc-model">QiYi Warrior 2x2</p>
+<p>Ortega method: one face, orient the top, then both layers.</p>
+<div class="pc-links"><a class="btn small primary" href="2x2.html">Guide</a><a class="btn small" href="timer.html#222">Timer</a></div></section>
+
+<section class="card puzzle-card"><div class="pc-pic"><div class="pz" data-puzzle="444" data-size="110"></div></div>
+<h3>4x4</h3><p class="pc-model">QiYi Warrior M 4x4</p>
+<p>Reduction: centres, edges, 3x3, plus both parity fixes.</p>
+<div class="pc-links"><a class="btn small primary" href="4x4.html">Guide</a><a class="btn small" href="timer.html#444">Timer</a></div></section>
+
+<section class="card puzzle-card"><div class="pc-pic"><div class="pz" data-puzzle="555" data-size="110"></div></div>
+<h3>5x5</h3><p class="pc-model">QiYi Warrior M 5x5</p>
+<p>Reduction with fixed centres, and the one edge parity.</p>
+<div class="pc-links"><a class="btn small primary" href="5x5.html">Guide</a><a class="btn small" href="timer.html#555">Timer</a></div></section>
+
+<section class="card puzzle-card"><div class="pc-pic"><div class="pz" data-puzzle="pyram" data-view="front" data-size="120"></div></div>
+<h3>Pyraminx</h3><p class="pc-model">QiYi QiMing S3</p>
+<p>Tips, centres, bottom edges, last three edges, then L4E.</p>
+<div class="pc-links"><a class="btn small primary" href="pyraminx.html">Guide</a><a class="btn small" href="timer.html#pyram">Timer</a></div></section>
+
+<section class="card puzzle-card"><div class="pc-pic"><div class="pz" data-puzzle="sq1" data-size="95"></div></div>
+<h3>Square-1</h3><p class="pc-model">QiYi QiFa S</p>
+<p>Cube shape first, then colours, corners, edges and parity.</p>
+<div class="pc-links"><a class="btn small primary" href="square-1.html">Guide</a><a class="btn small" href="timer.html#sq1">Timer</a></div></section>
+
+<section class="card puzzle-card"><div class="pc-pic"><div class="pz" data-puzzle="minx" data-view="iso" data-size="120"></div></div>
+<h3>Megaminx</h3><p class="pc-model">QiYi (model not recorded)</p>
+<p>Star, corners, columns, side edges, then a 4-look last layer.</p>
+<div class="pc-links"><a class="btn small primary" href="megaminx.html">Guide</a><a class="btn small" href="timer.html#minx">Timer</a></div></section>
+</div>
+
+<h2>How the hints work</h2>
+<p>Each step shows its goal, then a row of <em>Reveal</em> buttons. The first is a small nudge, and the last shows the full method with algorithms. They open in order, and the app remembers which ones you've opened (on this device only). Use <em>Hide these hints again</em> under a step, or <em>Hide all on this page</em> at the top, to start fresh. The switch above turns hiding off everywhere, including the 3x3 guides.</p>
+</main>
+</body>
+</html>

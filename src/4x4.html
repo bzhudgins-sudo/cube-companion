@@ -1,0 +1,74 @@
+<main data-sections>
+<h1>4x4 Guide</h1>
+<p class="lead">Solve the 4x4 by turning it into a 3x3 first. This is called <strong>reduction</strong>: build the six centres, pair up the edges, then solve it with the 3x3 method you already know. It has two catches, called <em>parities</em>, and this page shows you how to fix both.</p>
+<p>You already average about 25 seconds on a 3x3, so the last stage will feel familiar. The new parts are hidden behind <em>Reveal</em> buttons so you can work them out first if you want.</p>
+
+<h2 id="notation" data-short="Notation" data-nogate>Notation</h2>
+<p>Outer turns are the same as a 3x3: <code>R</code>, <code>U</code>, <code>F</code> and so on. The new moves turn more than one layer:</p>
+<ul>
+<li><code>Rw</code> ("R wide") turns the two right-hand layers together. Some guides write it as a lowercase <code>r</code>.</li>
+<li><code>2R</code> turns only the second layer from the right (an inner slice). <code>2R2</code> is a half turn of that slice.</li>
+<li><code>Uw</code>, <code>Fw</code>, <code>Lw</code>, <code>Dw</code> and so on work the same way. <code>x</code>, <code>y</code>, <code>z</code> still turn the whole puzzle.</li>
+</ul>
+<div class="pzs">
+<div class="pz" data-puzzle="444" data-alg="Rw" data-mode="after" data-caption="Rw: the two right layers. Tap the move to see it."></div>
+<div class="pz" data-puzzle="444" data-alg="2R2" data-mode="after" data-caption="2R2: only the inner slice, half turn."></div>
+</div>
+<p>A 4x4 has no fixed centres, so you have to put the colours in the right order yourself. With <strong>white on top and green in front, red goes on the right</strong> (then blue at the back, orange on the left, yellow underneath), just like a standard 3x3.</p>
+
+<h2 id="centres" data-short="1 · Centres">Step 1 – Centres</h2>
+<p>Goal: make each face's 2x2 middle block a single colour, with the colours in the right order.</p>
+<div class="gate" id="g-444-centres">
+<div class="hint" data-label="Hint 1: order to build them"><p>Do the first two centres on opposite faces (white, then yellow). Then build the other four around the middle, checking the order before you finish each one.</p></div>
+<div class="hint" data-label="Hint 2: making a bar"><p>Build each centre as two bars of two. Make a bar on another face, line it up with the half-built centre, then lift it in with a wide or slice turn, move the target face out of the way, and undo the wide turn.</p></div>
+<div class="hint" data-label="Show the step">
+<p>The basic trick: with the half-built centre on top and a matching bar on the front in the right column, do <code>Rw U Rw'</code> or <code>Rw U2 Rw'</code>. The <code>Rw</code> lifts the bar up, the <code>U</code> turn takes the top out of its way, and <code>Rw'</code> brings the front back without breaking the top.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="444" data-alg="Rw U2 Rw'" data-show="type:center" data-caption="Insert a bar into a centre (only the centres are coloured)"></div>
+</div>
+<p>For the last two centres, use only <code>R</code>, <code>U</code> and <code>Rw</code> so the four you've finished stay put. Keep the two unfinished centres on top and front.</p>
+</div>
+</div>
+
+<h2 id="edges" data-short="2 · Edges">Step 2 – Pairing edges</h2>
+<p>Goal: match the two halves of all 12 edges, so each one looks like a single 3x3 edge.</p>
+<div class="gate" id="g-444-edges">
+<div class="hint" data-label="Hint 1: the slice trick"><p>Put two matching halves on the left and right of the front face in the middle layer, so the pair would line up if the middle layers moved. Move one half up a layer with <code>Uw</code>, put a finished (or unpaired) edge in its place, and bring the layer back with <code>Uw'</code>.</p></div>
+<div class="hint" data-label="Show the step">
+<p>The standard method, often called "slice, flip, slice": line up a half at the front-left and its partner at the front-right, one layer apart, then do this. It pairs them and keeps the centres:</p>
+<div class="pzs">
+<div class="pz" data-puzzle="444" data-alg="Uw' R U R' F R' F' R Uw" data-show="type:edge" data-caption="Pair the front edge (only edges are coloured)"></div>
+<div class="pz" data-puzzle="444" data-alg="Dw R F' U R' F Dw'" data-show="type:edge" data-caption="Last two edges: both unpaired edges at front-left and front-right"></div>
+</div>
+<p>The <code>R U R' F R' F' R</code> part swaps the paired edge out of the way without breaking the centres. When only two edges are left, put them at front-left and front-right and use the second algorithm.</p>
+</div>
+</div>
+
+<h2 id="three" data-short="3 · 3x3 stage">Step 3 – Solve it like a 3x3</h2>
+<p>Only turn outer layers now (<code>R</code>, <code>U</code>, <code>F</code> and so on, never wide turns), and solve with your normal 3x3 method. Your 3x3 cross, F2L and last layer all work as they are. See the <a href="speedcubing.html">Speedcubing guide</a> if you need a refresher.</p>
+<p>You will probably hit one of the two parity cases below about half the time. They happen on 4x4s because the puzzle can reach positions a 3x3 can't.</p>
+
+<h2 id="oll-parity" data-short="4 · OLL parity">Step 4 – OLL parity (one edge flipped)</h2>
+<p>Symptom: during the last layer, exactly one edge (or three) is flipped. A 3x3 can never do that, so no 3x3 alg will fix it.</p>
+<div class="gate" id="g-444-ollp">
+<div class="hint" data-label="Hint: what's actually wrong"><p>The two halves of that edge are swapped. A long algorithm built from wide moves flips it. It breaks the centres partway through and puts them back at the end.</p></div>
+<div class="hint" data-label="Show the algorithm">
+<p>Hold the flipped edge at the front of the top face and do:</p>
+<div class="pzs"><div class="pz wide" data-puzzle="444" data-alg="Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'" data-show="layer:U" data-caption="Flips the front top edge. Centres and other edges come back. Only the top layer is coloured."></div></div>
+<p>It messes up some other top pieces, so afterwards just carry on with your normal last layer. Practise it slowly: it's 18 moves, and most of them are <code>Rw</code> and <code>U2</code>.</p>
+</div>
+</div>
+
+<h2 id="pll-parity" data-short="5 · PLL parity">Step 5 – PLL parity (two edges swapped)</h2>
+<p>Symptom: at the very end, two edges look swapped, or the last layer looks like a case your 3x3 algs don't recognise.</p>
+<div class="gate" id="g-444-pllp">
+<div class="hint" data-label="Hint"><p>Two opposite edges in the top layer can swap on their own. A short alg made only of half turns swaps the top-front and top-back edges.</p></div>
+<div class="hint" data-label="Show the algorithm">
+<div class="pzs"><div class="pz" data-puzzle="444" data-alg="2R2 U2 2R2 Uw2 2R2 2U2" data-show="layer:U" data-caption="Swaps the front and back edges of the top layer"></div></div>
+<p>If two corners are swapped instead, do an ordinary 3x3 PLL (a T-perm or Y-perm) and you'll end up with this case or a solved puzzle.</p>
+</div>
+</div>
+
+<h2 id="next" data-short="Next" data-nogate>Getting faster</h2>
+<p>Most of your time on a 4x4 goes into centres and edges. Look ahead to the next bar while inserting the current one, and pair edges three at a time once you're comfortable. Time yourself on the <a href="timer.html#444">4x4 timer</a>.</p>
+</main>

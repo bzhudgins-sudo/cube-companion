@@ -9,7 +9,9 @@ const Cube = require('../vendor/cubejs/cube.js'); require('../vendor/cubejs/solv
 const puppeteer = require('puppeteer-core');
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 const SHOTS = path.join(ROOT, 'screenshots');
-const PAGES = ['index', 'speedcubing', 'algorithms', 'notation', 'timer', 'solver', 'faq', 'about'];
+const PAGES = ['index', 'speedcubing', 'algorithms', 'notation', 'timer', 'solver', 'faq', 'about', 'puzzles', '2x2', '4x4', '5x5', 'pyraminx', 'square-1', 'megaminx'];
+const GUIDES = ['2x2', '4x4', '5x5', 'pyraminx', 'square-1', 'megaminx'];
+const NAVN = 9;
 let pass = 0, fail = 0; const failures = [];
 function ok(cond, name, extra) { if (cond) { pass++; console.log('  ✓ ' + name); } else { fail++; failures.push(name); console.log('  ✗ ' + name + (extra ? ' — ' + extra : '')); } }
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -66,6 +68,93 @@ function unitTests() {
   ok(SVG.pllArrows(C.caseState(A.PLL_GROUPS[0][2][0][1], 'x2'), 'x2').length === 2, 'H-perm diagram has 2 double-headed arrows');
 }
 
+function puzzleUnitTests() {
+  console.log('\nPuzzle models, guide algorithms and scrambles (Node)');
+  const Defs = require('../js/puzzles/defs.js'), Sq1 = require('../js/puzzles/sq1.js'), PS = require('../js/puzzles/scramble.js');
+  const GA = require('../tools/geo-analyze.js'), SA = require('../tools/sq1-analyze.js'), ML = require('../tools/minx-layers.js');
+  // the geometric 3x3 matches cube-core on random scrambles (same sticker order)
+  const g3 = Defs.get('333'); let same = true;
+  for (let i = 0; i < 50; i++) { const sc = C.randomMoveScramble(25); const a = g3.apply(g3.solvedState(), sc), b = C.apply(C.solvedState(), sc); const F = 'URFDLB'; if (a.map(f => F[f] || f).join('') !== b.join('') && a.map(f => g3.faces[f].name).join('') !== b.join('')) { same = false; break; } }
+  ok(same, 'geometric puzzle engine matches the 3x3 model on 50 random scrambles');
+  // move orders
+  const orders = [['222', 'R', 4], ['444', 'Rw', 4], ['555', '2R', 4], ['pyram', 'U', 3], ['pyram', 'r', 3], ['minx', 'R', 5], ['minx', 'R++', 5], ['minx', 'D++', 5]];
+  ok(orders.every(([id, mv, n]) => { const p = Defs.get(id); let s = p.solvedState(); for (let k = 0; k < n; k++) { s = p.apply(s, mv); if (k < n - 1 && p.isSolved(s) && !/\+\+/.test(mv)) return false; } return p.isSolved(s); }), 'every move has the right order (cube 4, Pyraminx 3, Megaminx 5)');
+  // 2x2
+  const oll2 = ["R U R' U R U2 R'", "R' U' R U' R' U2 R", "R2 U2 R U2 R2", "F R U R' U' R U R' U' F'", "F R U R' U' F'", "R U R' U' R' F R F'", "F R' F' R U R U' R'"];
+  ok(oll2.every(a => GA.ll('222', a).outside === 0), '2x2: all 7 OLL algorithms move only the top layer');
+  const pbl = ["R U R' U' R' F R2 U' R' U' R U R' F'", "F R U' R' U' R U R' F' R U R' U' R' F R F'", "R2 U' B2 U2 R2 U' R2", "R U' R F2 R' U R'", 'R2 F2 R2'];
+  const keepsUD = (a) => { const p = Defs.get('222'), s = p.apply(p.solvedState(), a), U = p.faceIndex.U, Dd = p.faceIndex.D; return p.stickers.every((st, i) => (st.face !== 'U' && st.face !== 'D') || s[i] === U || s[i] === Dd) && !p.isSolved(s); };
+  ok(pbl.every(keepsUD), '2x2: all 5 PBL algorithms keep both layers oriented and permute corners');
+  // 4x4 / 5x5
+  const r1 = GA.reduction('444', "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'"), l1 = GA('444', "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'");
+  ok(r1.centersOK && l1.outsideTop === 0, '4x4 OLL parity keeps the centres and touches only the top layer');
+  const r2 = GA('444', "2R2 U2 2R2 Uw2 2R2 2U2");
+  ok(r2.outsideTop === 0 && r2.changed.wing === 4 && !r2.changed.corner && GA.reduction('444', "2R2 U2 2R2 Uw2 2R2 2U2").centersOK, '4x4 PLL parity swaps two top edges only');
+  ok(['444', '555'].every(id => GA.reduction(id, "Uw' R U R' F R' F' R Uw").centersOK && GA.reduction(id, "Dw R F' U R' F Dw'").centersOK), '4x4/5x5 edge-pairing algorithms keep the centres');
+  const r5 = GA('555', "Rw2 B2 U2 Lw U2 Rw' U2 Rw U2 F2 Rw F2 Lw' B2 Rw2");
+  ok(r5.outsideTop === 0 && GA.reduction('555', "Rw2 B2 U2 Lw U2 Rw' U2 Rw U2 F2 Rw F2 Lw' B2 Rw2").centersOK, '5x5 edge parity keeps the centres and touches only the top layer');
+  // Pyraminx
+  ok(["R U R' U R U R'", "R' U' R U' R' U' R", "R' L R L' U L' U' L"].every(a => { const r = GA('pyram', a); return r.outsideTop === 0 && !r.changed.tip && !r.changed.center; }), 'Pyraminx: last-layer algorithms move only the top edges');
+  ok(["R U R'", "L' U' L", "R U' R'", "L' U L"].every(a => GA('pyram', a).outsideTop === 1), 'Pyraminx: bottom-edge inserts move just one bottom piece');
+  // Megaminx
+  const only = (ch, allowed) => Object.keys(ch).every(k => allowed.includes(k));
+  const minxChecks = [
+    ["R' DR' R DR", ch => (ch.L1c || []).length === 1 && !ch.L1e, 'white-corner trick moves one white corner only'],
+    ["F DR F' DR' F' DL' F DL", ch => only(ch, ['L1c', 'L1e', 'L2e', 'L3c', 'L3e', 'L4e']) && ch.L4e.length === 1, 'column edge insert keeps the white layer and column corners'],
+    ["F' DL' F DL F DR F' DR'", ch => only(ch, ['L1c', 'L1e', 'L2e', 'L3c', 'L3e', 'L4e']) && ch.L4e.length === 1, 'mirrored column edge insert'],
+    ["F2 U' F2", ch => only(ch, ['L1c', 'L1e', 'L2e', 'L3c', 'L3e', 'L4c']) && ch.L4c.length === 1, 'column corner twist touches one column corner'],
+    ["F2' R' U' R F2", ch => only(ch, ['L1c', 'L1e', 'L2e', 'L3c', 'L3e']) && ch.L3e.length === 1, 'side-edge insert (right) keeps columns and other side edges'],
+    ["F2 L U L' F2'", ch => only(ch, ['L1c', 'L1e', 'L2e', 'L3c', 'L3e']) && ch.L3e.length === 1, 'side-edge insert (left)'],
+    ["R U R' U'", ch => only(ch, ['L1c', 'L1e', 'L2e', 'L3c']), 'upper corner insert keeps everything below'],
+    ["U R U' R' U' F' U F", ch => only(ch, ['L1c', 'L1e', 'L2e']), 'upper edge insert (right)'],
+    ["U' L' U L U F U' F'", ch => only(ch, ['L1c', 'L1e', 'L2e']), 'upper edge insert (left)'],
+  ];
+  const mbad = minxChecks.filter(([a, f]) => !f(ML.check(a))).map(x => x[0]);
+  ok(mbad.length === 0, `Megaminx: ${minxChecks.length} middle-step algorithms protect the solved layers`, mbad.join(', '));
+  const ll = (a) => GA.ll('minx', a);
+  ok(ll("F R U R' U' F'").outside === 0 && ll("F R U R' U' F'").twisted.edge === 2, 'Megaminx: edge-orientation alg flips two top edges');
+  ok(ll("R U R' U R U2' R' U' L' U' L U' L' U2 L U").outside === 0 && ll("R U R' U R U2' R' U' L' U' L U' L' U2 L U").moved.corner === 0, 'Megaminx: two-corner twist is pure');
+  const cp = ll("F R' F2 L2 F2' R F2 L2' F2"), ep1 = ll("R U R' U R' U' R2 U' R' U R' U R U2'"), ep2 = ll("R' U' R U' R U R2' U R U' R U' R' U2");
+  ok(cp.outside === 0 && cp.moved.corner === 3 && cp.moved.edge === 0 && cp.twisted.corner === 0, 'Megaminx: corner 3-cycle is pure');
+  ok([ep1, ep2].every(r => r.outside === 0 && r.moved.edge === 3 && r.moved.corner === 0 && r.twisted.edge === 0), 'Megaminx: both edge 3-cycles are pure');
+  const M = Defs.get('minx'); let ms = M.solvedState(); ms = M.apply(ms, 'F'); ok(!M.isSolved(ms) && M.isSolved(M.apply(M.solvedState(), 'flip')) && M.isSolved(M.apply(M.solvedState(), 'y')), 'Megaminx: whole-puzzle rotations (flip, y) keep it solved');
+  // Square-1
+  const sq = (a) => SA(a);
+  const sqChecks = [
+    ['/(3,3)/(1,0)/(-2,-2)/(2,0)/(2,2)/(-1,0)/(-3,-3)/(-2,0)/(3,3)/(3,0)/(-1,-1)/(-3,0)/(1,1)/(-4,-3)', 'UF->UB UB->UF'],
+    ['(1,-1)/(3,3)/(0,1)/(-2,-2)/(0,2)/(2,2)/(0,-1)/(-3,-3)/(0,-2)/(3,3)/(0,3)/(-1,-1)/(0,-3)/(1,1)/(-4,-3)', 'DF->DB DB->DF'],
+    ['/(3,0)/(1,0)/(0,-3)/(-1,0)/(-3,0)/(1,0)/(0,3)/(-1,0)', 'UR->UL UL->UB UB->UR'],
+    ['/(3,-3)/(3,0)/(-3,0)/(0,3)/(-3,0)/(3,0)', 'URF->UFL UFL->URF UF->UL UL->UF'],
+    ['/(6,0)/(6,0)/(6,0)', ''],
+  ];
+  ok(sqChecks.every(([a, mv]) => { const r = sq(a); return r.cube && r.moved === mv; }), 'Square-1: parity, edge cycle, corner swap and middle-flip algorithms do exactly what the guide says');
+  const stars = ['/(2,4)/(1,2)/(3,3)/ (-1,1)', '/(0,-2)/(-1,-2)/(2,-3)/(1,2)/(3,0)/ (-1,1)', '/(2,4)/(1,-4)/(0,3)/ (-1,1)', '/(0,-4)/(-1,0)/(2,-3)/(1,2)/(3,0)/ (-1,1)', '/(2,2)/(0,-1)/(3,3)/'];
+  ok(stars.every((a, gap) => { const st = Sq1.apply(Sq1.solved(), Sq1.invert(a)); const sh = Sq1.shapeOf(st.top), sb = Sq1.shapeOf(st.bot); const two = (sh + sh).match(/ab(e*)ab/); return sb === 'abababababab' && !Sq1.isCubeShape(st) && two && Math.min(two[1].length, 8 - two[1].length) === gap; }), 'Square-1: each star algorithm starts from the star shape it is labelled with (0-4 edges between)');
+  // scrambles
+  const N = 25; const res = {};
+  for (const id of ['222', '444', '555', 'pyram', 'sq1', 'minx']) {
+    let good = 0;
+    for (let i = 0; i < N; i++) {
+      const scr = PS.generate(id);
+      try {
+        if (id === 'sq1') { const t = Sq1.parse(scr); const st = Sq1.apply(Sq1.solved(), scr); if ((scr.match(/\//g) || []).length === 20 && !Sq1.isSolved(st) && /^(\(-?\d,-?\d\) ?)?\/( \(-?\d,-?\d\) \/)+$/.test(scr)) good++; continue; }
+        const p = Defs.get(id), st = p.apply(p.solvedState(), scr), toks = scr.trim().split(/\s+/);
+        if (p.isSolved(st)) continue;
+        if (id === '222' && toks.length <= 11 && toks.length >= 4 && toks.every(t => /^[RUF]['2]?$/.test(t)) && toks.every((t, k) => k === 0 || t[0] !== toks[k - 1][0])) good++;
+        if (id === 'pyram') { const big = toks.filter(t => /^[ULRB]'?$/.test(t)), tips = toks.filter(t => /^[ulrb]'?$/.test(t)); if (big.length >= 6 && big.length <= 11 && big.length + tips.length === toks.length && big.every((t, k) => k === 0 || t[0] !== big[k - 1][0])) good++; }
+        if (id === '444' && toks.length === 40 && toks.every(t => /^(U|D|L|R|F|B|Uw|Rw|Fw)['2]?$/.test(t)) && toks.every((t, k) => k === 0 || t.replace(/['2]/g, '') !== toks[k - 1].replace(/['2]/g, ''))) good++;
+        if (id === '555' && toks.length === 60 && toks.every(t => /^[UDLRFB]w?['2]?$/.test(t)) && toks.every((t, k) => k === 0 || t.replace(/['2]/g, '') !== toks[k - 1].replace(/['2]/g, ''))) good++;
+        if (id === 'minx') { const lines = scr.split('\n'); if (lines.length === 7 && lines.every(l => /^((R|D)(\+\+|--) ){10}U'?$/.test(l) && /^R/.test(l))) good++; }
+      } catch (e) { }
+    }
+    res[id] = good;
+  }
+  ok(Object.values(res).every(v => v === N), `every puzzle's scrambles are valid in official notation and scramble the model (${Object.entries(res).map(([k, v]) => k + ' ' + v + '/' + N).join(', ')})`);
+  let lens = []; for (let i = 0; i < 60; i++) lens.push(PS.generate('222').split(' ').length);
+  const avg = lens.reduce((a, b) => a + b, 0) / lens.length;
+  ok(avg > 7.5 && avg < 10.5, `2x2 random-state scramble lengths look right (average ${avg.toFixed(1)} moves; uniform random states average about 9)`);
+}
+
 async function browserTests(base) {
   const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'], protocolTimeout: 120000 });
   const errors = {};
@@ -85,7 +174,7 @@ async function browserTests(base) {
   for (const name of PAGES) {
     const p = await open(name + '.html');
     const info = await p.evaluate(() => ({ h1: document.querySelector('h1') && document.querySelector('h1').textContent, nav: document.querySelectorAll('.top-links a').length, ads: document.querySelectorAll('script[src*="googlesyndication"], iframe, ins.adsbygoogle').length, ext: [...document.querySelectorAll('script[src]')].filter(s => !s.src.startsWith(location.origin)).length }));
-    ok(info.h1 && info.nav === 8 && info.ads === 0 && info.ext === 0, `${name}.html loads ("${info.h1}"), 8 nav links, no ads, no external scripts`);
+    ok(info.h1 && info.nav === NAVN && info.ads === 0 && info.ext === 0, `${name}.html loads ("${info.h1}"), ${NAVN} nav links, no ads, no external scripts`);
     await p.close();
   }
 
@@ -192,7 +281,7 @@ async function browserTests(base) {
     await p.select('#inspection', '0');
     const solve = async (ms) => { await p.keyboard.down('Space'); await p.keyboard.up('Space'); await sleep(ms); await p.keyboard.down('Space'); await sleep(50); await p.keyboard.up('Space'); await sleep(350); };
     await solve(1200);
-    const first = await p.evaluate(() => JSON.parse(localStorage.getItem('cc-timer')).sessions[0].times);
+    const first = await p.evaluate(() => JSON.parse(localStorage.getItem('cc-timer')).byPuzzle['333'].sessions[0].times);
     ok(first.length === 1 && first[0].ms > 1100 && first[0].ms < 1700, `space starts/stops the timer (recorded ${first[0] && first[0].ms} ms for a ~1.2 s solve)`);
     ok(first[0].scr && C.parse(first[0].scr).length >= 15, 'solve is saved with its scramble');
     for (let i = 0; i < 4; i++) await solve(300 + i * 100);
@@ -203,7 +292,7 @@ async function browserTests(base) {
     const afterDnf = await p.evaluate(() => document.querySelector('#times li .t').textContent);
     ok(afterDnf === 'DNF', 'DNF penalty can be applied to a time');
     await p.click('#times li .pen[data-pen="+2"]'); await sleep(100);
-    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('cc-timer')).sessions[0].times[4].pen === '+2'), '+2 penalty can be applied');
+    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('cc-timer')).byPuzzle['333'].sessions[0].times[4].pen === '+2'), '+2 penalty can be applied');
     await p.reload({ waitUntil: 'networkidle0' });
     ok(await p.evaluate(() => document.querySelectorAll('#times li').length) === 5, 'times persist in localStorage after reload');
     p.on('dialog', d => d.accept());
@@ -216,7 +305,7 @@ async function browserTests(base) {
     ok(insp.s === 'inspecting' && ['3', '2'].includes(insp.v), `inspection countdown runs (showing ${insp.v})`);
     await sleep(3400);
     await p.keyboard.down('Space'); await p.keyboard.up('Space'); await sleep(300); await p.keyboard.down('Space'); await p.keyboard.up('Space'); await sleep(300);
-    ok(await p.evaluate(() => { const t = JSON.parse(localStorage.getItem('cc-timer')).sessions[0].times; return t[t.length - 1].pen === '+2'; }), 'going over inspection gives an automatic +2');
+    ok(await p.evaluate(() => { const t = JSON.parse(localStorage.getItem('cc-timer')).byPuzzle['333'].sessions[0].times; return t[t.length - 1].pen === '+2'; }), 'going over inspection gives an automatic +2');
     // stats math
     const m = await p.evaluate(() => { const T = window.CCTimer; const mk = (a) => a.map(x => x === 'D' ? { ms: 0, pen: 'dnf' } : { ms: x }); return { a: T.stats(mk([10000, 12000, 11000, 9000, 15000])).ao5, b: T.stats(mk([10000, 'D', 11000, 9000, 15000])).ao5, c: String(T.stats(mk([10000, 'D', 'D', 9000, 15000])).ao5), t: T.stats(mk([10000, 12000, 11000])).trimmed, a12: T.stats(mk([1,2,3,4,5,6,7,8,9,10,11,12].map(x => x * 1000))).ao12 }; });
     ok(Math.round(m.a) === 11000 && Math.round(m.b) === 12000 && m.c === 'Infinity' && Math.round(m.t) === 11000 && Math.round(m.a12) === 6500, 'ao5 math: drops best/worst, one DNF counts as worst, two DNFs = DNF; trimmed average correct');
@@ -372,6 +461,7 @@ async function browserTests(base) {
 
 (async () => {
   unitTests();
+  puzzleUnitTests();
   const srv = await serve();
   const base = 'http://127.0.0.1:' + srv.address().port + '/';
   try { await browserTests(base); } catch (e) { fail++; failures.push('crash: ' + e.message); console.error(e); }

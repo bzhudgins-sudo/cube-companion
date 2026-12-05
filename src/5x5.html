@@ -1,0 +1,57 @@
+<main data-sections>
+<h1>5x5 Guide</h1>
+<p class="lead">The 5x5 uses the same <strong>reduction</strong> idea as the 4x4: build the centres, pair the edges, and finish as a 3x3. It's longer but actually easier in one way: it has fixed centres like a 3x3, so the colour order is automatic.</p>
+<p>If you've read the <a href="4x4.html">4x4 guide</a>, most of this will feel familiar. Every step is hidden until you choose to reveal it.</p>
+
+<h2 id="notation" data-short="Notation" data-nogate>Notation</h2>
+<ul>
+<li><code>R</code>, <code>U</code>, <code>F</code>, … turn just the outer layer.</li>
+<li><code>Rw</code> turns the outer two layers together (sometimes written as lowercase <code>r</code>). <code>3Rw</code> turns three.</li>
+<li><code>2R</code> is just the second layer from the right. <code>M</code>, <code>E</code> and <code>S</code> are the exact middle slices, like on a 3x3.</li>
+</ul>
+<div class="pzs">
+<div class="pz" data-puzzle="555" data-alg="Rw" data-mode="after" data-caption="Rw: the two right layers"></div>
+<div class="pz" data-puzzle="555" data-alg="2R" data-mode="after" data-caption="2R: only the second slice"></div>
+</div>
+
+<h2 id="centres" data-short="1 · Centres">Step 1 – Centres</h2>
+<p>Goal: make each face's 3x3 middle a single colour. The very middle piece of each face never moves relative to the others, so it tells you each face's colour.</p>
+<div class="gate" id="g-555-centres">
+<div class="hint" data-label="Hint 1: build it in pieces"><p>Build each centre as three bars of three (or a 2x3 block plus a bar). Do white first, yellow second, then the four sides.</p></div>
+<div class="hint" data-label="Hint 2: the same insert as 4x4"><p>Line a bar up on the front, then lift it with a wide or slice turn, move the top out of the way, and bring the slice back.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="555" data-alg="Rw U2 Rw'" data-show="type:center" data-caption="Insert a bar (only centres coloured)"></div>
+</div>
+<p>For the last two centres, stick to <code>R</code>, <code>U</code>, <code>Rw</code> and <code>3Rw</code> so the four finished centres stay put.</p>
+</div>
+</div>
+
+<h2 id="edges" data-short="2 · Edges">Step 2 – Edges</h2>
+<p>Goal: line up all three pieces of each of the 12 edges (two "wings" and the middle "midge").</p>
+<div class="gate" id="g-555-edges">
+<div class="hint" data-label="Hint 1: one side at a time"><p>Start from the middle piece of an edge and bring its two wings to it one at a time. As on the 4x4, line the pieces up across the front with a slice turn, then swap the finished edge out with <code>R U R' F R' F' R</code> and undo the slice.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="555" data-alg="Uw' R U R' F R' F' R Uw" data-show="type:edge" data-caption="Pair the front edge, then put the slice back"></div>
+<div class="pz" data-puzzle="555" data-alg="Dw R F' U R' F Dw'" data-show="type:edge" data-caption="Last two edges, at front-left and front-right"></div>
+</div>
+</div>
+</div>
+
+<h2 id="three" data-short="3 · 3x3 stage">Step 3 – Solve it like a 3x3</h2>
+<p>Turn only outer layers and solve it with your 3x3 method. There's no PLL parity on a 5x5 (the fixed centres take care of that), but there is a version of edge parity that shows up while pairing the last two edges.</p>
+
+<h2 id="parity" data-short="4 · Edge parity">Step 4 – Edge parity</h2>
+<p>Symptom: you get down to the last two edges, and one of them has its two wings the wrong way round (they won't pair however you slice).</p>
+<div class="gate" id="g-555-parity">
+<div class="hint" data-label="Hint"><p>One wing pair is swapped. Hold the broken edge at the front of the top layer. A long alg of wide turns swaps the two wings back.</p></div>
+<div class="hint" data-label="Show the algorithm">
+<div class="pzs"><div class="pz wide" data-puzzle="555" data-alg="Rw2 B2 U2 Lw U2 Rw' U2 Rw U2 F2 Rw F2 Lw' B2 Rw2" data-show="layer:U" data-caption="Fixes an edge whose two wings are swapped (hold it like the picture). Centres come back afterwards."></div></div>
+<p>It keeps the centres and only moves pieces in the top layer, so afterwards finish the last layer as normal.</p>
+</div>
+</div>
+
+<h2 id="next" data-short="Next" data-nogate>Practice</h2>
+<p>A 5x5 solve is mostly centres. Time yourself on the <a href="timer.html#555">5x5 timer</a>, which uses 60-move scrambles in official notation.</p>
+</main>

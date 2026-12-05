@@ -4,7 +4,7 @@
   var C = window.CubeCore, SVG = window.CubeSVG;
   var NAV = [
     ['index.html', 'Beginner\'s Guide'], ['speedcubing.html', 'Speedcubing'], ['algorithms.html', 'Algorithms'],
-    ['notation.html', 'Notation'], ['timer.html', 'Timer'], ['solver.html', 'Solver'], ['faq.html', 'FAQ'], ['about.html', 'About']
+    ['puzzles.html', 'My Puzzles'], ['notation.html', 'Notation'], ['timer.html', 'Timer'], ['solver.html', 'Solver'], ['faq.html', 'FAQ'], ['about.html', 'About']
   ];
   var here = (location.pathname.split('/').pop() || 'index.html');
   if (here.indexOf('.') < 0) here = 'index.html';

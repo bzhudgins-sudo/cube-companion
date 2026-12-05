@@ -13,24 +13,31 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Cube Companion">
-<link rel="stylesheet" href="css/app.css?v=8edf4e20">
+<link rel="stylesheet" href="css/app.css?v=ed935d94">
 <script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/cube-core.js?v=8edf4e20" defer></script>
-<script src="js/cube-svg.js?v=8edf4e20" defer></script>
-<script src="js/cube3d.js?v=8edf4e20" defer></script>
-<script src="js/app.js?v=8edf4e20" defer></script>
-<script src="js/worker-client.js?v=8edf4e20" defer></script>
-<script src="js/timer.js?v=8edf4e20" defer></script>
+<script src="js/cube-core.js?v=ed935d94" defer></script>
+<script src="js/cube-svg.js?v=ed935d94" defer></script>
+<script src="js/cube3d.js?v=ed935d94" defer></script>
+<script src="js/app.js?v=ed935d94" defer></script>
+<script src="js/worker-client.js?v=ed935d94" defer></script>
+<script src="js/puzzles/geo.js?v=ed935d94" defer></script>
+<script src="js/puzzles/defs.js?v=ed935d94" defer></script>
+<script src="js/puzzles/sq1.js?v=ed935d94" defer></script>
+<script src="js/puzzles/scramble.js?v=ed935d94" defer></script>
+<script src="js/puzzle-ui.js?v=ed935d94" defer></script>
+<script src="js/timer.js?v=ed935d94" defer></script>
 </head>
 <body class="page-timer">
 <main class="wide timer-page">
 <h1>Timer</h1>
-<p class="timer-intro">Tap the timer or press <kbd>Space</kbd> to start and stop. Competitions give you <strong>15 seconds of inspection</strong> to study the cube first, so it's worth practising with that turned on. Hold the cube with <strong>white on top and green in front</strong> when you scramble (that's the official competition orientation).</p>
+<p class="timer-intro">Tap the timer or press <kbd>Space</kbd> to start and stop. Competitions give you <strong>15 seconds of inspection</strong> to study the puzzle first, so it's worth practising with that turned on. Each puzzle keeps its own sessions and stats.</p>
+<div class="puzzle-pick" id="puzzle-pick" role="group" aria-label="Puzzle"></div>
 
 <section class="scramble-box card" aria-label="Scramble">
   <div class="scramble-head"><span class="label">Scramble</span><span class="scr-kind muted"></span>
     <button type="button" class="btn small" id="new-scramble" aria-label="New scramble">↻ New</button></div>
   <div id="scramble" class="scramble-text" aria-live="polite">…</div>
+  <p class="muted orient-hint" id="orient-hint"></p>
   <div class="scramble-preview" id="scramble-preview" aria-hidden="true"></div>
 </section>
 

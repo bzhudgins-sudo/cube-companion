@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pyraminx Guide · Cube Companion</title>
+<meta name="description" content="Solve the Pyraminx, then learn L4E.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cube Companion">
+<link rel="stylesheet" href="css/app.css?v=ed935d94">
+<script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/cube-core.js?v=ed935d94" defer></script>
+<script src="js/cube-svg.js?v=ed935d94" defer></script>
+<script src="js/cube3d.js?v=ed935d94" defer></script>
+<script src="js/app.js?v=ed935d94" defer></script>
+<script src="js/gates.js?v=ed935d94" defer></script>
+<script src="js/puzzles/geo.js?v=ed935d94" defer></script>
+<script src="js/puzzles/defs.js?v=ed935d94" defer></script>
+<script src="js/puzzles/sq1.js?v=ed935d94" defer></script>
+<script src="js/puzzle-ui.js?v=ed935d94" defer></script>
+</head>
+<body class="page-pyraminx">
+<main data-sections>
+<h1>Pyraminx Guide</h1>
+<p class="lead">The Pyraminx is the friendliest twisty puzzle there is: most solves take under 15 moves, and once you can solve it, getting under 10 seconds comes quickly. This page teaches a layer-by-layer method and then introduces <strong>L4E</strong> (last four edges), the method most fast solvers use.</p>
+<p>Every step is hidden behind a <em>Reveal</em> button so you can try it on your own first.</p>
+
+<h2 id="notation" data-short="Notation" data-nogate>Notation and holding it</h2>
+<p>Hold the Pyraminx with one face flat on the table (the bottom, yellow in the pictures) and one face pointing at you (green). The three top-ish corners are then <strong>U</strong> (up), <strong>L</strong> (left), <strong>R</strong> (right), and the hidden one at the back is <strong>B</strong>.</p>
+<ul>
+<li><code>U</code>, <code>L</code>, <code>R</code>, <code>B</code> turn the corner and the layer below it (two layers) a third of a turn <strong>clockwise</strong> as if you were looking down at that corner. <code>U'</code> is anticlockwise.</li>
+<li>Lowercase <code>u</code>, <code>l</code>, <code>r</code>, <code>b</code> turn just the little tip.</li>
+</ul>
+<p>The puzzle has 4 tips, 4 centres (the three-coloured pieces under each tip) and 6 edges. Tips and centres never leave their corner, they only spin. That's why the first two steps are so short.</p>
+<div class="pzs"><div class="pz wide" data-puzzle="pyram" data-moves="" data-view="net" data-size="130" data-caption="Solved, unfolded: green front in the middle, red left, blue right, yellow bottom."></div></div>
+
+<h2 id="tips" data-short="1 · Tips">Step 1 – Tips</h2>
+<p>Goal: turn each tip so it matches the three-coloured centre right under it.</p>
+<div class="gate" id="g-pyram-tips">
+<div class="hint" data-label="Hint"><p>A tip only has three positions. Turn it until its three colours line up with the centre piece below it. That's all.</p></div>
+<div class="hint" data-label="Show the step"><p>Use <code>u</code>, <code>l</code>, <code>r</code>, <code>b</code> (or their primes) until every tip matches its centre. In speedsolving people usually leave the tips until the very end since they're so quick, but doing them first makes everything else easier to see.</p></div>
+</div>
+
+<h2 id="centres" data-short="2 · Centres">Step 2 – Centres</h2>
+<p>Goal: turn the big corners so each centre shows the right colour on each face. Pick a bottom colour (yellow here) and make the three centres around the bottom agree with each other.</p>
+<div class="gate" id="g-pyram-centres">
+<div class="hint" data-label="Hint 1"><p>Each centre has three colours, one of which is the colour of the face it doesn't touch. Look at the bottom face: all three of its centres need to show yellow on the bottom.</p></div>
+<div class="hint" data-label="Hint 2"><p>Turn <code>L</code>, <code>R</code> and <code>B</code> one at a time until each shows yellow on the bottom. Then turn <code>U</code> until the top centre's colours match the other three. The tips come along with the centres, so they stay matched.</p></div>
+</div>
+
+<h2 id="bottom" data-short="3 · Bottom edges">Step 3 – Bottom edges</h2>
+<p>Goal: put the three edges of the bottom face in place, so the whole bottom layer (a triangle of 9 stickers) is solved.</p>
+<div class="gate" id="g-pyram-bottom">
+<div class="hint" data-label="Hint 1: find the edge"><p>Find an edge with yellow on it. If it's in the top layer, turn <code>U</code> until its other colour is on the same face as that colour's centre.</p></div>
+<div class="hint" data-label="Hint 2: the two inserts"><p>There are two ways to drop an edge from the top into a bottom spot: from the right, <code>R U R'</code>-style, or from the left, <code>L' U' L</code>-style. They only move one bottom piece: the one you're inserting.</p></div>
+<div class="hint" data-label="Show the step">
+<p>Line the edge up above its spot and insert it with one of these. If an edge is stuck in the bottom in the wrong place or flipped, insert any top edge into its spot to knock it out, then insert it properly.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="pyram" data-alg="R U' R'" data-view="net" data-size="110" data-caption="Insert from the right"></div>
+<div class="pz" data-puzzle="pyram" data-alg="L' U L" data-view="net" data-size="110" data-caption="Insert from the left"></div>
+<div class="pz" data-puzzle="pyram" data-alg="R U R'" data-view="net" data-size="110" data-caption="From the right, edge facing the other way"></div>
+<div class="pz" data-puzzle="pyram" data-alg="L' U' L" data-view="net" data-size="110" data-caption="From the left, edge facing the other way"></div>
+</div>
+<p>The pictures show where the edge starts. After inserting, the top layer may be turned; that's fine.</p>
+</div>
+</div>
+
+<h2 id="last" data-short="4 · Last edges">Step 4 – Last three edges</h2>
+<p>Goal: solve the three edges around the top. Only three things can be wrong: the edges need cycling clockwise, cycling anticlockwise, or two of them are flipped.</p>
+<div class="gate" id="g-pyram-last">
+<div class="hint" data-label="Hint 1: count the flips"><p>Look at the three top edges. If none match their faces, they probably need cycling. If one matches and the other two have their colours the wrong way round, two are flipped.</p></div>
+<div class="hint" data-label="Hint 2: the 3-cycle shape"><p>The cycle algorithm is just <code>R U R' U</code> repeated with one move left off: <code>R U R' U R U R'</code>. Its mirror goes the other way.</p></div>
+<div class="hint" data-label="Show the three algorithms">
+<div class="pzs">
+<div class="pz" data-puzzle="pyram" data-alg="R U R' U R U R'" data-view="net" data-size="110" data-label="Cycle one way"></div>
+<div class="pz" data-puzzle="pyram" data-alg="R' U' R U' R' U' R" data-view="net" data-size="110" data-label="Cycle the other way"></div>
+<div class="pz" data-puzzle="pyram" data-alg="R' L R L' U L' U' L" data-view="net" data-size="110" data-label="Flip two edges"></div>
+</div>
+<p class="muted">All three move only the top edges (checked by computer). If the top centre is off afterwards, a final <code>U</code> fixes it.</p>
+</div>
+</div>
+
+<h2 id="l4e" data-short="5 · L4E">Going faster – L4E</h2>
+<p>Fast solvers don't solve the bottom layer separately. They do tips, centres and just <strong>two</strong> bottom edges (a "V") in one go, and then solve the last four edges at once with one algorithm.</p>
+<div class="gate" id="g-pyram-l4e">
+<div class="hint" data-label="How L4E works"><p>After the V, four edges are left: the three around the top plus the bottom edge at the front. Most cases are solved by a short insert that also fixes the top edges. Learn them by doing the beginner insert, noticing how the top edges end up, and choosing the insert direction (or a <code>U</code> turn first) that leaves the top already solved. When you see a case often, it'll start to feel like one algorithm.</p></div>
+<div class="hint" data-label="A good next goal"><p>Learn to plan the V during inspection (it takes about 4 moves). After that, look up the list of about 20 L4E cases. This guide doesn't list all of them yet.</p></div>
+</div>
+
+<h2 id="next" data-short="Next" data-nogate>Practice</h2>
+<p>Use the <a href="timer.html#pyram">Pyraminx timer</a>. Its scrambles are random-state (any position is equally likely) and include tip turns at the end, just like competitions.</p>
+</main>
+</body>
+</html>

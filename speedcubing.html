@@ -13,16 +13,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Cube Companion">
-<link rel="stylesheet" href="css/app.css?v=8edf4e20">
+<link rel="stylesheet" href="css/app.css?v=ed935d94">
 <script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="js/cube-core.js?v=8edf4e20" defer></script>
-<script src="js/cube-svg.js?v=8edf4e20" defer></script>
-<script src="js/algdata.js?v=8edf4e20" defer></script>
-<script src="js/cube3d.js?v=8edf4e20" defer></script>
-<script src="js/app.js?v=8edf4e20" defer></script>
+<script src="js/cube-core.js?v=ed935d94" defer></script>
+<script src="js/cube-svg.js?v=ed935d94" defer></script>
+<script src="js/algdata.js?v=ed935d94" defer></script>
+<script src="js/cube3d.js?v=ed935d94" defer></script>
+<script src="js/app.js?v=ed935d94" defer></script>
+<script src="js/gates.js?v=ed935d94" defer></script>
 </head>
 <body class="page-speedcubing">
-<main data-sections>
+<main data-sections data-gate="auto" data-gate-optional>
 <h1>Speedcubing Guide</h1>
 <p class="lead">You can solve the cube every time, and now you want to do it <em>fast</em>. This guide walks you through CFOP, the method most of the world's fastest solvers use.</p>
 <p>CFOP is named after its four stages: <strong>C</strong>ross, <strong>F</strong>2L, <strong>O</strong>LL, and <strong>P</strong>LL. It's also called the Fridrich method, after Jessica Fridrich, who helped make it popular. Top solvers use it to finish in well under 10 seconds, and world records using it are in the 3-second range.</p>
@@ -121,7 +122,7 @@
 </div>
 <p>And that's a full CFOP solve. Well done!</p>
 
-<h2 id="full" data-short="Full CFOP">Moving on to full CFOP</h2>
+<h2 id="full" data-short="Full CFOP" data-nogate>Moving on to full CFOP</h2>
 <p>Keep using 2-look OLL and PLL until the rest of the method is comfortable. Then start replacing them with the full one-look sets from the <a href="algorithms.html">Algorithms page</a>.</p>
 <p>Most people learn <strong>full PLL first</strong>: there are only 21 cases, and they're easier to recognise. The PLL table is grouped by type, with what we think are the easier ones first.</p>
 <p>After that, take on <strong>full OLL</strong>. The table can be sorted by shape (handy for finding your case) or by trigger (handy for memorising). Sorting by trigger shows that 22 of the 57 cases use <code>R U R' U'</code>, so learning that one trigger well gets you about 40% of the way there.</p>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Megaminx Guide · Cube Companion</title>
+<meta name="description" content="Solve the Megaminx up to a 4-look last layer.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cube Companion">
+<link rel="stylesheet" href="css/app.css?v=ed935d94">
+<script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/cube-core.js?v=ed935d94" defer></script>
+<script src="js/cube-svg.js?v=ed935d94" defer></script>
+<script src="js/cube3d.js?v=ed935d94" defer></script>
+<script src="js/app.js?v=ed935d94" defer></script>
+<script src="js/gates.js?v=ed935d94" defer></script>
+<script src="js/puzzles/geo.js?v=ed935d94" defer></script>
+<script src="js/puzzles/defs.js?v=ed935d94" defer></script>
+<script src="js/puzzles/sq1.js?v=ed935d94" defer></script>
+<script src="js/puzzle-ui.js?v=ed935d94" defer></script>
+</head>
+<body class="page-megaminx">
+<main data-sections>
+<h1>Megaminx Guide</h1>
+<p class="lead">The Megaminx is a twelve-sided 3x3. It has more pieces but almost no new ideas: if you can solve a 3x3 layer by layer, you can solve this. This page goes from the first face all the way to a <strong>4-look last layer</strong> (4LLL).</p>
+<p>All the steps are hidden behind <em>Reveal</em> buttons. The early steps are very intuitive for a 3x3 solver, so try them on your own first.</p>
+
+<h2 id="notation" data-short="Notation" data-nogate>Faces and notation</h2>
+<p>Hold the Megaminx with one face on top. Five faces surround it (the upper ring), five more surround the bottom (the lower ring), and one face is underneath. In this guide:</p>
+<ul>
+<li><code>U</code> is the top face and <code>F</code> is the upper-ring face pointing at you. <code>R</code> and <code>L</code> are the upper-ring faces to its right and left.</li>
+<li><code>DR</code> and <code>DL</code> are the two lower-ring faces next to the bottom corner of <code>F</code>: lower right and lower left.</li>
+<li>Each face turns a fifth of a full turn (72°). <code>R</code> is clockwise looking at that face, <code>R'</code> is anticlockwise, and <code>R2</code> is two fifths (144°).</li>
+</ul>
+<p>Official scrambles use a different notation: <code>R++</code> and <code>D++</code> turn almost the whole puzzle by two fifths, and <code>U</code> turns the top face. You don't need it to solve, only to scramble.</p>
+<p>The colours in the pictures follow the standard scheme: white on top, grey underneath, green in front. Most Megaminxes are sold in this scheme; if yours differs, the steps are the same.</p>
+<div class="pzs"><div class="pz wide" data-puzzle="minx" data-view="net" data-size="110" data-caption="Solved and unfolded: the top face with its ring (left) and the bottom face with its ring (right)."></div></div>
+
+<h2 id="star" data-short="1 · Star">Step 1 – The white star</h2>
+<p>Goal: the five white edges around the white centre, each with its side colour matching the face next to it. It's the 3x3 cross with five edges instead of four.</p>
+<div class="gate" id="g-minx-star">
+<div class="hint" data-label="Hint"><p>Exactly like a 3x3 cross. Bring each edge up under its spot and flip it in. Because the side centres are fixed, the order sorts itself out if you match each edge's side colour first.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-alg="F2" data-view="top" data-show="has:U&amp;type:edge" data-caption="Edge on the F face: turn F until it's in"></div>
+<div class="pz" data-puzzle="minx" data-alg="F U' R U" data-view="top" data-show="has:U&amp;type:edge" data-caption="Edge in place but flipped"></div>
+</div>
+</div>
+</div>
+
+<h2 id="corners" data-short="2 · Corners">Step 2 – White corners</h2>
+<p>Goal: finish the white face and the first layer by putting in the five white corners.</p>
+<div class="gate" id="g-minx-corners">
+<div class="hint" data-label="Hint"><p>Same idea as the 3x3 corner trick: get the corner into the layer below its spot, then repeat a four-move pattern until it drops in correctly.</p></div>
+<div class="hint" data-label="Show the step">
+<p>Turn the puzzle so the empty corner spot is at the front-right of the white face (between <code>U</code>, <code>F</code> and <code>R</code>). Bring the corner underneath it, between <code>F</code>, <code>R</code> and <code>DR</code>. Then repeat <code>R' DR' R DR</code> until it drops in white side up. It never disturbs the rest of the white face.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-alg="R' DR' R DR" data-view="top" data-show="has:U" data-caption="One repeat"></div>
+<div class="pz" data-puzzle="minx" data-alg="R' DR' R DR R' DR' R DR" data-view="top" data-show="has:U" data-caption="Two repeats (at most five)"></div>
+</div>
+</div>
+</div>
+
+<h2 id="columns" data-short="3 · Columns">Step 3 – Flip it and build the columns</h2>
+<p>Turn the puzzle over so white is on the <strong>bottom</strong>, and keep it there from now on. Above each white corner is a short column: an edge, then a corner. Goal: solve those five edges and five corners.</p>
+<div class="gate" id="g-minx-columns">
+<div class="hint" data-label="Hint 1: the edges"><p>Each column edge sits between two lower-ring faces (<code>DR</code> and <code>DL</code>), right above a white corner. This is a "middle layer" insert from the 3x3, just tipped sideways: use <code>F</code> as if it were the top.</p></div>
+<div class="hint" data-label="Hint 2: the corners"><p>Each column corner belongs to exactly one upper-ring face, the one above it (<code>F</code>). Turning that face moves the corner in and out of its spot without touching the white layer or the other columns.</p></div>
+<div class="hint" data-label="Show the step">
+<p><strong>Edges.</strong> Put the edge on the <code>F</code> face, then:</p>
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F DR F' DR' F' DL' F DL" data-view="low" data-caption="Insert the column edge between DR and DL"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F' DL' F DL F DR F' DR'" data-view="low" data-caption="Mirror: the edge starts on the other side"></div>
+</div>
+<p><strong>Corners.</strong> Turn <code>U</code> until the corner is on the <code>F</code> face, then turn <code>F</code> to drop it into the column. If it lands twisted, twist it in place with one of these. Both only move pieces in the top half, which isn't solved yet:</p>
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F2 U' F2" data-view="low" data-caption="Twist the column corner one way"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F2' U F2'" data-view="low" data-caption="…and the other way"></div>
+</div>
+</div>
+</div>
+
+<h2 id="sides" data-short="4 · Side edges">Step 4 – The side edges</h2>
+<p>Goal: fill the ten edges that join an upper-ring face to a lower-ring face. Each one sits on the slanted sides, between two columns.</p>
+<div class="gate" id="g-minx-sides">
+<div class="hint" data-label="Hint"><p>Turn <code>F</code> to bring the empty spot up near the top, insert the edge with a short <code>R U R'</code>-style move, and turn <code>F</code> back. That puts the columns back exactly where they were.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F2' R' U' R F2" data-view="low" data-caption="Edge between F and DR"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F2' R' U R F2" data-view="low" data-caption="Same spot, edge facing the other way"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F2 L U L' F2'" data-view="low" data-caption="Edge between F and DL"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="F2 L U' L' F2'" data-view="low" data-caption="Same spot, edge facing the other way"></div>
+</div>
+<p class="muted">Checked by computer: none of these touch the white layer, the columns, or the other side edges.</p>
+</div>
+</div>
+
+<h2 id="f2l" data-short="5 · Top pairs">Step 5 – The last two layers before the top</h2>
+<p>Goal: the five corners and five edges just below the top face. It's the 3x3 beginner's second layer: corners first, then edges.</p>
+<div class="gate" id="g-minx-f2l">
+<div class="hint" data-label="Hint"><p>Corners: hold the corner above its spot at front-right and repeat <code>R U R' U'</code>, just like the white corners on a 3x3. Edges: use the 3x3 middle-layer algorithms.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="R U R' U'" data-view="low" data-caption="Corner into the front-right spot: repeat until it's in"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="L' U' L U" data-view="low" data-caption="Corner into the front-left spot"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="U R U' R' U' F' U F" data-view="low" data-caption="Edge into the front-right spot"></div>
+<div class="pz" data-puzzle="minx" data-setup="flip" data-alg="U' L' U L U F U' F'" data-view="low" data-caption="Edge into the front-left spot"></div>
+</div>
+</div>
+</div>
+
+<h2 id="eo" data-short="6 · Top star">Step 6 – Last layer: edges facing up</h2>
+<p>Goal: a star of the top colour on the top face. In these pictures the top colour is shown as white so it stands out; on your puzzle it's grey (or whatever is opposite your first face).</p>
+<div class="gate" id="g-minx-eo">
+<div class="hint" data-label="Hint"><p>The 3x3 algorithm <code>F R U R' U' F'</code> works here too. You'll see 0, 2 or 4 edges facing the wrong way.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-alg="F R U R' U' F'" data-view="top" data-show="only:U" data-caption="Flip 2 edges (and see where they need to be)"></div>
+<div class="pz" data-puzzle="minx" data-alg="F U R U' R' F'" data-view="top" data-show="only:U" data-caption="Another way round"></div>
+</div>
+<p>For 4 flipped edges, do one of these, look again, and do it once more.</p>
+</div>
+</div>
+
+<h2 id="co" data-short="7 · Top face">Step 7 – Last layer: corners facing up</h2>
+<p>Goal: the whole top face one colour.</p>
+<div class="gate" id="g-minx-co">
+<div class="hint" data-label="Hint"><p>Sune and Antisune from the 3x3 work almost the same way. The Megaminx version uses <code>U2'</code> instead of <code>U2</code>.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-alg="R U R' U R U2' R'" data-view="top" data-show="only:U" data-label="Sune"></div>
+<div class="pz" data-puzzle="minx" data-alg="R' U' R U' R' U2 R" data-view="top" data-show="only:U" data-label="Antisune"></div>
+<div class="pz" data-puzzle="minx" data-alg="R U R' U R U2' R' U' L' U' L U' L' U2 L U" data-view="top" data-show="only:U" data-label="Twist two corners"></div>
+</div>
+<p>If no picture matches, do a Sune from any angle and look again.</p>
+</div>
+</div>
+
+<h2 id="cp" data-short="8 · Corners">Step 8 – Last layer: place the corners</h2>
+<p>Goal: every top corner in its right spot (the side colours match).</p>
+<div class="gate" id="g-minx-cp">
+<div class="hint" data-label="Hint"><p>Find a corner that's already right (turn <code>U</code> to look for one) and keep it at the back. A 3-cycle of the other corners finishes the job, sometimes after doing it twice.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-alg="F R' F2 L2 F2' R F2 L2' F2" data-view="top" data-label="Cycle 3 corners" data-caption="Touches only those three corners"></div>
+</div>
+</div>
+</div>
+
+<h2 id="ep" data-short="9 · Edges">Step 9 – Last layer: place the edges</h2>
+<p>Goal: finish the puzzle by putting the last top edges in place.</p>
+<div class="gate" id="g-minx-ep">
+<div class="hint" data-label="Hint"><p>Same as the 3x3's U-perm: three edges cycle while everything else stays. Hold a solved edge at the back.</p></div>
+<div class="hint" data-label="Show the step">
+<div class="pzs">
+<div class="pz" data-puzzle="minx" data-alg="R U R' U R' U' R2 U' R' U R' U R U2'" data-view="top" data-label="Cycle 3 edges"></div>
+<div class="pz" data-puzzle="minx" data-alg="R' U' R U' R U R2' U R U' R U' R' U2" data-view="top" data-label="Cycle the other way"></div>
+</div>
+<p class="muted">These were found and checked by computer: they move only three top edges and nothing else.</p>
+</div>
+</div>
+
+<h2 id="next" data-short="Next" data-nogate>Practice</h2>
+<p>Use the <a href="timer.html#minx">Megaminx timer</a>: its scrambles are seven lines of <code>R++</code>/<code>D++</code> moves, the same style as official competitions.</p>
+</main>
+</body>
+</html>

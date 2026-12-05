@@ -11,13 +11,22 @@ PAGES = {
   'solver': ('Solver', 'Enter your cube colours and get a solution.'),
   'faq': ('FAQ', 'Common cube questions.'),
   'about': ('About', 'About Cube Companion.'),
+  'puzzles': ('My Puzzles', 'Guides and timers for 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 and Megaminx.'),
+  '2x2': ('2x2 Guide (Ortega)', 'Learn to solve the 2x2 with the Ortega method.'),
+  '4x4': ('4x4 Guide', 'Solve the 4x4 by reduction, including parity.'),
+  '5x5': ('5x5 Guide', 'Solve the 5x5 by reduction.'),
+  'pyraminx': ('Pyraminx Guide', 'Solve the Pyraminx, then learn L4E.'),
+  'square-1': ('Square-1 Guide', 'Solve the Square-1: cube shape, colours, parity.'),
+  'megaminx': ('Megaminx Guide', 'Solve the Megaminx up to a 4-look last layer.'),
 }
+PUZ = ['js/puzzles/geo.js', 'js/puzzles/defs.js', 'js/puzzles/sq1.js', 'js/puzzle-ui.js']
+GUIDES = ['index', 'speedcubing', 'puzzles', '2x2', '4x4', '5x5', 'pyraminx', 'square-1', 'megaminx', 'about']
 SCRIPTS = {
   'common': ['js/cube-core.js', 'js/cube-svg.js', 'js/cube3d.js', 'js/app.js'],
   'algorithms': ['js/algdata.js', 'js/algorithms.js'],
   'speedcubing': ['js/algdata.js'],
   'notation': ['js/notation.js'],
-  'timer': ['js/worker-client.js', 'js/timer.js'],
+  'timer': ['js/worker-client.js', 'js/puzzles/geo.js', 'js/puzzles/defs.js', 'js/puzzles/sq1.js', 'js/puzzles/scramble.js', 'js/puzzle-ui.js', 'js/timer.js'],
   'solver': ['js/worker-client.js', 'js/solver.js'],
 }
 HEAD = """<!doctype html>
@@ -46,7 +55,7 @@ HEAD = """<!doctype html>
 """
 def main():
     h = hashlib.sha1()
-    for f in sorted(glob.glob(os.path.join(ROOT, 'js', '*.js')) + glob.glob(os.path.join(ROOT, 'css', '*.css'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'js', '*.js')) + glob.glob(os.path.join(ROOT, 'js', 'puzzles', '*.js')) + glob.glob(os.path.join(ROOT, 'css', '*.css'))):
         h.update(open(f, 'rb').read())
     ver = h.hexdigest()[:8]
     for name, (title, desc) in PAGES.items():
@@ -56,6 +65,8 @@ def main():
             js = SCRIPTS['common'][:2] + ['js/algdata.js'] + SCRIPTS['common'][2:] + [s for s in SCRIPTS.get(name, []) if s != 'js/algdata.js']
         else:
             js = SCRIPTS['common'] + SCRIPTS.get(name, [])
+        if name in GUIDES: js = js + ['js/gates.js']
+        if name in ('puzzles', '2x2', '4x4', '5x5', 'pyraminx', 'square-1', 'megaminx'): js = js + PUZ
         scripts = '\n'.join('<script src="%s?v=%s" defer></script>' % (s, ver) for s in js)
         out = HEAD.format(title=title, desc=desc, ver=ver, scripts=scripts, name=name, body=body.strip())
         open(os.path.join(ROOT, name + '.html'), 'w').write(out)

@@ -1,0 +1,102 @@
+<main data-sections>
+<h1>Square-1 Guide</h1>
+<p class="lead">The Square-1 changes shape as you turn it, which makes it feel impossible at first. The trick is to get it back into a cube shape first, then solve the colours with a few short algorithms. This page teaches a beginner method in six steps.</p>
+<p>Each step is hidden behind <em>Reveal</em> buttons. Step 1 is the one people struggle with, so it has the most hints.</p>
+
+<h2 id="notation" data-short="Notation" data-nogate>Notation</h2>
+<p>Hold the puzzle with the thin wedge-shaped <strong>edges</strong> and the wider kite-shaped <strong>corners</strong> on the top and bottom layers, and the middle layer between them. The middle can only be split along one line, and the <strong>slash</strong> <code>/</code> turns the whole right half 180°.</p>
+<ul>
+<li><code>(x,y)</code> turns the top layer by <code>x</code> and the bottom by <code>y</code>, in steps of 30° (one edge's width). A corner is two steps wide.</li>
+<li>Positive numbers are clockwise looking at that layer: the top from above, and the bottom from below. So <code>(1,0)</code> turns the top 30° clockwise and <code>(3,3)</code> turns both layers a quarter turn.</li>
+<li>You can only do a slash when nothing is blocking the cut line, i.e. no corner is straddling it, on both layers.</li>
+</ul>
+<p>The pictures show the top layer (left) and the bottom layer seen <em>through</em> the puzzle from above (right), so turns look the same on both. The red dashed line is the slash line. The bar underneath shows whether the middle layer is square or flipped into a kite shape.</p>
+<div class="pzs"><div class="pz wide" data-puzzle="sq1" data-alg="/(3,0)/" data-mode="after" data-caption="Tap the moves to see a slash, a quarter turn of the top, and another slash."></div></div>
+
+<h2 id="shape" data-short="1 · Cube shape">Step 1 – Get it back to a cube</h2>
+<p>Goal: both layers square again (alternating corner–edge–corner, with the corners lined up) and the middle a proper square. Colours don't matter yet.</p>
+<div class="gate" id="g-sq1-shape">
+<div class="hint" data-label="Hint 1: think in shapes, not colours"><p>Ignore the colours. Count corners. Every layer has 12 "slots" worth of space: a corner takes two, an edge one. A square layer is always 4 corners and 4 edges.</p></div>
+<div class="hint" data-label="Hint 2: make a star"><p>The reliable route is to put <strong>all 6 corners on one layer</strong> first (it looks like a star), with all the edges plus the two remaining corners on the other. To move corners between layers, line them up on the right side of both layers and slash.</p></div>
+<div class="hint" data-label="Hint 3: from the star"><p>With the star on the bottom, look at the two corners on top. How many edges sit between them on the shorter side: 0, 1, 2, 3 or 4? That number tells you which algorithm to use.</p></div>
+<div class="hint" data-label="Show the five star algorithms">
+<p>The pictures only show shape (grey). Turn the top until your puzzle looks like one of them, then do that algorithm. The middle may end up flipped; Step 6 fixes that. The <code>(-1,1)</code> at the end of four of them just lines the corners up with the slash line so you're ready for the next step.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="sq1" data-alg="/(2,4)/(1,2)/(3,3)/ (-1,1)" data-show="shape" data-label="0 edges between the corners"></div>
+<div class="pz" data-puzzle="sq1" data-alg="/(0,-2)/(-1,-2)/(2,-3)/(1,2)/(3,0)/ (-1,1)" data-show="shape" data-label="1 edge between"></div>
+<div class="pz" data-puzzle="sq1" data-alg="/(2,4)/(1,-4)/(0,3)/ (-1,1)" data-show="shape" data-label="2 edges between"></div>
+<div class="pz" data-puzzle="sq1" data-alg="/(0,-4)/(-1,0)/(2,-3)/(1,2)/(3,0)/ (-1,1)" data-show="shape" data-label="3 edges between"></div>
+<div class="pz" data-puzzle="sq1" data-alg="/(2,2)/(0,-1)/(3,3)/" data-show="shape" data-label="4 edges between"></div>
+</div>
+<p class="muted">Each one was checked by computer: starting from the pictured shape it ends in a cube.</p>
+</div>
+</div>
+
+<h2 id="separate" data-short="2 · Separate">Step 2 – Separate the colours</h2>
+<p>Goal: all four white-topped pieces on top, all four yellow ones on the bottom. Do the corners first, then the edges.</p>
+<div class="gate" id="g-sq1-separate">
+<div class="hint" data-label="Hint 1"><p>A slash swaps the right half of the top with the right half of the bottom. If you line up a wrong top piece and a wrong bottom piece on the right and slash, they trade layers. The hard part is getting back into a cube afterwards.</p></div>
+<div class="hint" data-label="Show the algorithms">
+<p>These keep the cube shape. They swap pieces between the layers as shown, so turn the layers until the wrong pieces match a picture.</p>
+<div class="pzs">
+<div class="pz" data-puzzle="sq1" data-alg="(1,0)/(2,2)/(0,1)" data-label="Swap 2 corners each way" data-caption="Two diagonal top corners trade with two bottom ones"></div>
+<div class="pz" data-puzzle="sq1" data-alg="(1,0)/(-1,-1)/(0,1)" data-label="Swap 2 edges each way" data-caption="Top front and back edges trade with the bottom ones"></div>
+<div class="pz" data-puzzle="sq1" data-alg="(1,0)/(-1,-4)/(1,4)/(0,3)/(-1,2)/(0,1)" data-label="Swap 1 corner each way"></div>
+<div class="pz" data-puzzle="sq1" data-alg="(1,0)/(-1,-4)/(1,4)/(0,-3)/(-1,2)/(0,1)" data-label="Swap 1 edge each way"></div>
+</div>
+</div>
+</div>
+
+<h2 id="corners" data-short="3 · Corners">Step 3 – Place the corners</h2>
+<p>Goal: put the four corners of each layer in the right order around the layer. Check each layer: the corners are either right (or just need a turn), have one pair to swap side by side, or need a diagonal swap.</p>
+<div class="gate" id="g-sq1-corners">
+<div class="hint" data-label="Hint"><p>Find two corners on a layer that are next to each other and correct, and keep them at the back. Then the front two either fit or need swapping.</p></div>
+<div class="hint" data-label="Show the algorithms">
+<div class="pzs">
+<div class="pz" data-puzzle="sq1" data-alg="/(3,-3)/(3,0)/(-3,0)/(0,3)/(-3,0)/(3,0)" data-label="Swap two top corners" data-caption="Swaps the front-right and front-left top corners"></div>
+<div class="pz" data-puzzle="sq1" data-alg="/(-3,3)/(0,3)/(0,-3)/(3,0)/(0,-3)/(0,3)" data-label="Swap two bottom corners"></div>
+<div class="pz" data-puzzle="sq1" data-alg="/(-3,0)/(3,3)/(0,-3)/" data-label="Swap on both layers at once" data-caption="Use this when both layers need a swap"></div>
+</div>
+<p>A diagonal swap is just two side-by-side swaps: do the algorithm once, turn the layer until two good corners are at the back, and do it again. These also move some edges, which is fine because edges come next.</p>
+</div>
+</div>
+
+<h2 id="edges" data-short="4 · Edges">Step 4 – Place the edges</h2>
+<p>Goal: put the edges in the right spots between their corners.</p>
+<div class="gate" id="g-sq1-edges">
+<div class="hint" data-label="Hint"><p>Edges move in groups of three without touching the corners. Find a layer with at least one correct edge, hold it at the front, and cycle the other three.</p></div>
+<div class="hint" data-label="Show the algorithms">
+<div class="pzs">
+<div class="pz" data-puzzle="sq1" data-alg="/(3,0)/(1,0)/(0,-3)/(-1,0)/(-3,0)/(1,0)/(0,3)/(-1,0)" data-label="Cycle 3 top edges"></div>
+<div class="pz" data-puzzle="sq1" data-alg="(1,0)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/" data-label="Cycle the other way"></div>
+<div class="pz" data-puzzle="sq1" data-alg="(1,-1)/(0,3)/(0,1)/(-3,0)/(0,-1)/(0,-3)/(0,1)/(3,0)/(-1,0)" data-label="Cycle 3 bottom edges"></div>
+</div>
+<p>If you end up with just two edges swapped on one layer, that's parity: go to Step 5.</p>
+</div>
+</div>
+
+<h2 id="parity" data-short="5 · Parity">Step 5 – Parity</h2>
+<p>Symptom: everything is right except two edges that need swapping (or two corners), and no 3-cycle will fix it.</p>
+<div class="gate" id="g-sq1-parity">
+<div class="hint" data-label="Hint"><p>Parity on the Square-1 can't be fixed with short algs. The standard fix is one long alg that swaps two edges on a layer. Put the swapped edges at the front and back first.</p></div>
+<div class="hint" data-label="Show the algorithm">
+<div class="pzs">
+<div class="pz wide" data-puzzle="sq1" data-alg="/(3,3)/(1,0)/(-2,-2)/(2,0)/(2,2)/(-1,0)/(-3,-3)/(-2,0)/(3,3)/(3,0)/(-1,-1)/(-3,0)/(1,1)/(-4,-3)" data-label="Top-layer parity" data-caption="Swaps the front and back top edges"></div>
+<div class="pz wide" data-puzzle="sq1" data-alg="(1,-1)/(3,3)/(0,1)/(-2,-2)/(0,2)/(2,2)/(0,-1)/(-3,-3)/(0,-2)/(3,3)/(0,3)/(-1,-1)/(0,-3)/(1,1)/(-4,-3)" data-label="Bottom-layer parity" data-caption="Swaps the front and back bottom edges"></div>
+</div>
+<p>If two corners are swapped instead, use a corner swap from Step 3 first; that turns it into two swapped edges.</p>
+</div>
+</div>
+
+<h2 id="middle" data-short="6 · Middle">Step 6 – Fix the middle</h2>
+<p>Goal: if the middle layer is flipped (it looks like a kite, or the halves don't match), fix it.</p>
+<div class="gate" id="g-sq1-middle">
+<div class="hint" data-label="Show the algorithm">
+<div class="pzs"><div class="pz" data-puzzle="sq1" data-alg="/(6,0)/(6,0)/(6,0)" data-label="Flip the middle" data-caption="Only the middle changes"></div></div>
+<p>You can also do this at any point during the solve. Some people fix it straight after Step 1.</p>
+</div>
+</div>
+
+<h2 id="next" data-short="Next" data-nogate>Practice</h2>
+<p>Use the <a href="timer.html#sq1">Square-1 timer</a>. Its scrambles are 20 random legal turns-and-slashes in official notation (competition scrambles are fully random-state, which this app doesn't do yet).</p>
+</main>

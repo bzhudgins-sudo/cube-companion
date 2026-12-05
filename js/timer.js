@@ -3,21 +3,32 @@
   'use strict';
   var C = window.CubeCore, SVG = window.CubeSVG;
   var KEY = 'cc-timer';
-  var data = load();
+  var data;
   var state = 'idle'; // idle | ready | inspecting | running | stopped
   var t0 = 0, raf = 0, inspStart = 0, inspTimer = 0, beeped = {}, inspPenalty = 0, readyFromInspection = false;
   var currentScramble = '', scrambleQueue = [], $ = function (id) { return document.getElementById(id); };
   var els = {};
 
+  var PUZZLES = ['333', '222', '444', '555', 'pyram', 'sq1', 'minx'];
+  var NAMES = { '222': '2x2', '333': '3x3', '444': '4x4', '555': '5x5', pyram: 'Pyraminx', sq1: 'Square-1', minx: 'Megaminx' };
+  function freshSessions() { return { sessions: [{ id: 's1', name: 'Session 1', times: [] }], current: 's1' }; }
   function load() {
     var d;
     try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
-    if (!d || !d.sessions || !d.sessions.length) d = { sessions: [{ id: 's1', name: 'Session 1', times: [] }], current: 's1', settings: { inspection: 15, sound: true, penalties: true, hide: false } };
+    if (!d) d = {};
+    if (!d.byPuzzle) { // v1 (3x3 only) -> v2 (sessions per puzzle)
+      var old = d.sessions && d.sessions.length ? { sessions: d.sessions, current: d.current } : freshSessions();
+      d = { v: 2, puzzle: '333', byPuzzle: { '333': old }, settings: d.settings || {} };
+    }
+    if (PUZZLES.indexOf(d.puzzle) < 0) d.puzzle = '333';
+    PUZZLES.forEach(function (id) { var b = d.byPuzzle[id]; if (!b || !b.sessions || !b.sessions.length) d.byPuzzle[id] = freshSessions(); });
     d.settings = Object.assign({ inspection: 15, sound: true, penalties: true, hide: false }, d.settings || {});
     return d;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { } }
-  function session() { return data.sessions.find(function (s) { return s.id === data.current; }) || data.sessions[0]; }
+  data = load();
+  function P() { return data.byPuzzle[data.puzzle]; }
+  function session() { var b = P(); return b.sessions.find(function (s) { return s.id === b.current; }) || b.sessions[0]; }
 
   /* ---------- stats ---------- */
   function value(t) { return t.pen === 'dnf' ? Infinity : t.ms + (t.pen === '+2' ? 2000 : 0); }
@@ -83,31 +94,87 @@
     renderStats();
   }
   function renderSessions() {
-    els.session.innerHTML = data.sessions.map(function (s) { return '<option value="' + s.id + '"' + (s.id === data.current ? ' selected' : '') + '>' + s.name.replace(/</g, '&lt;') + '</option>'; }).join('');
-    els.sdel.disabled = data.sessions.length < 2;
+    els.session.innerHTML = P().sessions.map(function (s) { return '<option value="' + s.id + '"' + (s.id === P().current ? ' selected' : '') + '>' + s.name.replace(/</g, '&lt;') + '</option>'; }).join('');
+    els.sdel.disabled = P().sessions.length < 2;
   }
 
   /* ---------- scrambles ---------- */
+  var queues = {}, PS = window.PuzzleScramble;
+  function preview(id, scr) {
+    try {
+      if (id === '333') return SVG.net(C.colors(C.apply(C.solvedState(), scr)), { width: 220, label: 'What the cube looks like after this scramble' });
+      var UI = window.PuzzleUI, m = UI.get(id), st = m.apply(m.solved(), scr);
+      var opts = { label: 'What the ' + NAMES[id] + ' looks like after this scramble' };
+      if (id === 'sq1') opts.size = 70; else if (id === 'minx') { opts.view = 'net'; opts.netSize = 360; } else if (id === 'pyram') { opts.view = 'net'; opts.netSize = 230; } else { opts.view = 'net'; opts.netSize = 230; }
+      return UI.draw(id, st, opts);
+    } catch (e) { return ''; }
+  }
   function showScramble(s, kind) {
     currentScramble = s;
     els.scr.textContent = s;
+    els.scr.className = 'scramble-text' + (data.puzzle === 'minx' ? ' minx' : s.length > 120 ? ' long' : '');
     els.kind.textContent = kind || '';
-    els.prev.innerHTML = SVG.net(C.colors(C.apply(C.solvedState(), s)), { width: 220, label: 'What the cube looks like after this scramble' });
+    els.prev.innerHTML = preview(data.puzzle, s);
   }
   function nextScramble() {
-    if (scrambleQueue.length) { showScramble(scrambleQueue.shift(), 'random-state'); refill(); return; }
-    showScramble(C.randomMoveScramble(25), window.CubeWorker && window.CubeWorker.isReady() ? 'random-state' : 'random moves');
-    refill();
+    var id = data.puzzle, q = queues[id] || (queues[id] = []);
+    if (id === '333') {
+      if (q.length) { showScramble(q.shift(), 'random-state'); refill(); return; }
+      showScramble(C.randomMoveScramble(25), window.CubeWorker && window.CubeWorker.isReady() ? 'random-state' : 'random moves');
+      refill(); return;
+    }
+    var info = PS.PUZZLES[id];
+    if (info.kind === 'random-state') {
+      if (q.length) { showScramble(q.shift(), 'random-state'); refill(); return; }
+      showScramble(PS.quick(id), 'random moves (random-state loading…)'); refill(); return;
+    }
+    showScramble(PS.generate(id), info.kind);
   }
-  var filling = false;
+  var filling = {}, pworker = null, pwaiting = {};
+  function puzzleWorker() {
+    if (pworker || typeof Worker === 'undefined') return pworker;
+    try { pworker = new Worker('js/puzzle-worker.js'); } catch (e) { return null; }
+    pworker.onmessage = function (e) {
+      var d = e.data || {}; if (d.type !== 'scramble') return;
+      filling[d.puzzle] = false;
+      queues[d.puzzle] = (queues[d.puzzle] || []).concat(d.scrambles || []);
+      if (d.puzzle === data.puzzle && /loading/.test(els.kind.textContent) && state === 'idle') nextScramble();
+    };
+    pworker.onerror = function () { pworker = null; };
+    return pworker;
+  }
   function refill() {
-    if (!window.CubeWorker || filling || scrambleQueue.length >= 3 || typeof Worker === 'undefined') return;
-    filling = true;
-    window.CubeWorker.scramble(3).then(function (list) {
-      filling = false; scrambleQueue = scrambleQueue.concat(list);
-      if (els.kind.textContent === 'random moves' && state === 'idle') nextScramble();
-    }).catch(function () { filling = false; });
+    var id = data.puzzle, q = queues[id] || (queues[id] = []);
+    if (filling[id] || q.length >= 3 || typeof Worker === 'undefined') return;
+    if (id === '333') {
+      if (!window.CubeWorker) return;
+      filling[id] = true;
+      window.CubeWorker.scramble(3).then(function (list) {
+        filling[id] = false; queues[id] = queues[id].concat(list);
+        if (data.puzzle === '333' && els.kind.textContent === 'random moves' && state === 'idle') nextScramble();
+      }).catch(function () { filling[id] = false; });
+      return;
+    }
+    if (PS.PUZZLES[id].kind !== 'random-state') return;
+    var w = puzzleWorker(); if (!w) return;
+    filling[id] = true; w.postMessage({ type: 'scramble', puzzle: id, count: 3 });
   }
+  function setPuzzle(id) {
+    if (PUZZLES.indexOf(id) < 0 || state === 'running' || state === 'inspecting') return;
+    data.puzzle = id; save();
+    document.querySelectorAll('.puzzle-pick button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.puzzle === id ? 'true' : 'false'); });
+    var hint = document.getElementById('orient-hint'); if (hint) hint.textContent = ORIENT[id] || '';
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    renderSessions(); renderTimes(); els.val.textContent = '0.00'; status('Tap or press Space to start');
+    nextScramble();
+  }
+  var ORIENT = {
+    '333': 'Scramble with white on top and green in front.', '222': 'Scramble with white on top and green in front (2x2 scrambles only use R, U and F).',
+    '444': 'Scramble with white on top and green in front.', '555': 'Scramble with white on top and green in front.',
+    pyram: 'Scramble with yellow on the bottom and green facing you. Lowercase letters are tip turns.',
+    sq1: 'Scramble with the slash line on your right, front of the puzzle facing you, top and bottom in cube shape.',
+    minx: 'Scramble with white on top and green in front. R++ / D++ turn almost the whole puzzle two fifths; U turns the top face.'
+  };
 
   /* ---------- sound ---------- */
   var actx = null;
@@ -190,7 +257,7 @@
     }
     if (state === 'inspecting' && readyFromInspection) { readyFromInspection = false; startSolve(); }
   }
-  window.CCTimer.press = press; window.CCTimer.release = release; window.CCTimer.getState = function () { return state; };
+  window.CCTimer.press = press; window.CCTimer.getPuzzle = function () { return data.puzzle; }; window.CCTimer.setPuzzle = function (id) { setPuzzle(id); }; window.CCTimer.data = function () { return data; }; window.CCTimer.release = release; window.CCTimer.getState = function () { return state; };
 
   function isTyping(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA'); }
 
@@ -203,8 +270,14 @@
     [['insp', 'inspection', function (v) { return Number(v); }], ['sound', 'sound'], ['pen', 'penalties'], ['hide', 'hide']].forEach(function (c) {
       els[c[0]].addEventListener('change', function (e) { data.settings[c[1]] = c[2] ? c[2](e.target.value) : e.target.checked; save(); e.target.blur(); });
     });
-    renderSessions(); renderTimes();
-    nextScramble();
+    var pick = document.getElementById('puzzle-pick');
+    if (pick) {
+      pick.innerHTML = PUZZLES.map(function (id) { return '<button type="button" data-puzzle="' + id + '" aria-pressed="false">' + NAMES[id] + '</button>'; }).join('');
+      pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { setPuzzle(b.dataset.puzzle); b.blur(); } });
+    }
+    var fromHash = location.hash.slice(1);
+    if (PUZZLES.indexOf(fromHash) >= 0) data.puzzle = fromHash;
+    setPuzzle(data.puzzle);
     if (window.CubeWorker && typeof Worker !== 'undefined') { window.CubeWorker.warm(); refill(); }
     $('new-scramble').addEventListener('click', function (e) { nextScramble(); e.currentTarget.blur(); });
 
@@ -237,23 +310,23 @@
       if (e.target.closest('.del')) { if (confirm('Delete this time (' + fmt(value(t)) + ')?')) { session().times.splice(i, 1); save(); renderTimes(); } return; }
       var p = e.target.closest('.pen'); if (p) { t.pen = t.pen === p.dataset.pen ? null : p.dataset.pen; save(); renderTimes(); }
     });
-    els.clear.addEventListener('click', function () { if (confirm('Clear all times in "' + session().name + '"? This cannot be undone.')) { session().times = []; save(); renderTimes(); } });
+    els.clear.addEventListener('click', function () { if (confirm('Clear all ' + NAMES[data.puzzle] + ' times in "' + session().name + '"? This cannot be undone.')) { session().times = []; save(); renderTimes(); } });
     els.exp.addEventListener('click', function () {
-      var rows = [['#', 'time', 'penalty', 'final', 'scramble', 'date']];
-      session().times.forEach(function (t, i) { rows.push([i + 1, (t.ms / 1000).toFixed(2), t.pen || '', fmt(value(t)), t.scr || '', new Date(t.at).toISOString()]); });
+      var rows = [['#', 'puzzle', 'time', 'penalty', 'final', 'scramble', 'date']];
+      session().times.forEach(function (t, i) { rows.push([i + 1, NAMES[data.puzzle], (t.ms / 1000).toFixed(2), t.pen || '', fmt(value(t)), t.scr || '', new Date(t.at).toISOString()]); });
       var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
-      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = session().name.replace(/[^\w-]+/g, '_') + '.csv'; a.click();
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = NAMES[data.puzzle] + '_' + session().name.replace(/[^\w-]+/g, '_') + '.csv'; a.click();
     });
-    els.session.addEventListener('change', function () { data.current = els.session.value; save(); renderTimes(); els.session.blur(); });
+    els.session.addEventListener('change', function () { P().current = els.session.value; save(); renderTimes(); els.session.blur(); });
     $('session-new').addEventListener('click', function () {
-      var name = prompt('Name for the new session:', 'Session ' + (data.sessions.length + 1)); if (!name) return;
-      var id = 's' + Date.now(); data.sessions.push({ id: id, name: name.slice(0, 40), times: [] }); data.current = id; save(); renderSessions(); renderTimes();
+      var name = prompt('Name for the new session:', 'Session ' + (P().sessions.length + 1)); if (!name) return;
+      var id = 's' + Date.now(); P().sessions.push({ id: id, name: name.slice(0, 40), times: [] }); P().current = id; save(); renderSessions(); renderTimes();
     });
     $('session-rename').addEventListener('click', function () { var s = session(); var name = prompt('Rename session:', s.name); if (!name) return; s.name = name.slice(0, 40); save(); renderSessions(); });
     els.sdel.addEventListener('click', function () {
-      if (data.sessions.length < 2) return;
+      if (P().sessions.length < 2) return;
       var s = session(); if (!confirm('Delete session "' + s.name + '" and its ' + s.times.length + ' times?')) return;
-      data.sessions = data.sessions.filter(function (x) { return x !== s; }); data.current = data.sessions[0].id; save(); renderSessions(); renderTimes();
+      P().sessions = P().sessions.filter(function (x) { return x !== s; }); P().current = P().sessions[0].id; save(); renderSessions(); renderTimes();
     });
     // fullscreen
     var fs = $('fullscreen'), wrap = $('timer-wrap');

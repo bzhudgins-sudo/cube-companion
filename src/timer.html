@@ -1,11 +1,13 @@
 <main class="wide timer-page">
 <h1>Timer</h1>
-<p class="timer-intro">Tap the timer or press <kbd>Space</kbd> to start and stop. Competitions give you <strong>15 seconds of inspection</strong> to study the cube first, so it's worth practising with that turned on. Hold the cube with <strong>white on top and green in front</strong> when you scramble (that's the official competition orientation).</p>
+<p class="timer-intro">Tap the timer or press <kbd>Space</kbd> to start and stop. Competitions give you <strong>15 seconds of inspection</strong> to study the puzzle first, so it's worth practising with that turned on. Each puzzle keeps its own sessions and stats.</p>
+<div class="puzzle-pick" id="puzzle-pick" role="group" aria-label="Puzzle"></div>
 
 <section class="scramble-box card" aria-label="Scramble">
   <div class="scramble-head"><span class="label">Scramble</span><span class="scr-kind muted"></span>
     <button type="button" class="btn small" id="new-scramble" aria-label="New scramble">↻ New</button></div>
   <div id="scramble" class="scramble-text" aria-live="polite">…</div>
+  <p class="muted orient-hint" id="orient-hint"></p>
   <div class="scramble-preview" id="scramble-preview" aria-hidden="true"></div>
 </section>
 
