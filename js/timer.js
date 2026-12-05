@@ -105,7 +105,7 @@
       if (id === '333') return SVG.net(C.colors(C.apply(C.solvedState(), scr)), { width: 220, label: 'What the cube looks like after this scramble' });
       var UI = window.PuzzleUI, m = UI.get(id), st = m.apply(m.solved(), scr);
       var opts = { label: 'What the ' + NAMES[id] + ' looks like after this scramble' };
-      if (id === 'sq1') opts.size = 70; else if (id === 'minx') { opts.view = 'net'; opts.netSize = 360; } else if (id === 'pyram') { opts.view = 'net'; opts.netSize = 230; } else { opts.view = 'net'; opts.netSize = 230; }
+      if (id === 'sq1') opts.size = 110; else if (id === 'minx') { opts.view = 'net'; opts.netSize = 360; } else if (id === 'pyram') { opts.view = 'net'; opts.netSize = 230; } else { opts.view = 'net'; opts.netSize = 230; }
       return UI.draw(id, st, opts);
     } catch (e) { return ''; }
   }

@@ -81,3 +81,17 @@ Legend: [ ] todo, [x] built (in our own words and with our own diagrams)
 - [x] "Learned" checkmarks on algorithm cases
 - [x] Tap any diagram to watch that algorithm in 3D
 - [x] Installable offline PWA
+
+## Dec 2026 additions: extra puzzles
+| Item | Status |
+|---|---|
+| My Puzzles page (7 puzzles, previews, guide and timer links, spoiler setting) | done |
+| 2x2 guide: notation, first face, 7 OLL, 5 PBL (Ortega) | done, algs simulated |
+| 4x4 guide: notation, centres, edge pairing, 3x3 stage, OLL and PLL parity | done, algs simulated |
+| 5x5 guide: notation, centres, edges, 3x3 stage, edge parity | done, algs simulated |
+| Pyraminx guide: tips, centres, bottom edges, 3 last-layer algs, L4E intro | done (L4E is intro-level only, not the full case list) |
+| Square-1 guide: notation, 5 star-to-cube algs, separation (4), corners (3), edges (3), parity (2), middle | done, algs simulated |
+| Megaminx guide: star, corners, columns, side edges, upper pairs, EO, CO, CP, EP (4LLL) | done, algs computer-found or checked |
+| Spoiler gates (progressive, remembered, global show-all, optional on 3x3 guides) | done |
+| Timer puzzle selector, per-puzzle sessions, scrambles and previews | done |
+| Random-state scrambles | 2x2 and Pyraminx (also 3x3). Square-1, 4x4, 5x5 and Megaminx are random-move |
