@@ -1,5 +1,5 @@
 /* Cube Companion service worker: cache everything for offline use. */
-const VERSION = 'cc-ed935d94';
+const VERSION = 'cc-a306fa50';
 const ASSETS = [
   './', 'index.html', 'speedcubing.html', 'algorithms.html', 'notation.html', 'timer.html', 'solver.html', 'faq.html', 'about.html',
   'puzzles.html', '2x2.html', '4x4.html', '5x5.html', 'pyraminx.html', 'square-1.html', 'megaminx.html',

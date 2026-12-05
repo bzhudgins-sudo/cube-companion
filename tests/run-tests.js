@@ -274,6 +274,88 @@ async function browserTests(base) {
     await p.close();
   }
 
+  console.log('\nPuzzle guides & spoiler gates');
+  for (const name of GUIDES) {
+    const p = await open(name + '.html');
+    await p.evaluate(() => { localStorage.setItem('cc-spoilers', 'show'); }); await p.reload({ waitUntil: 'networkidle0' }); await sleep(300);
+    const r = await p.evaluate(() => {
+      const UI = window.PuzzleUI, bad = []; let n = 0, algs = 0;
+      document.querySelectorAll('.pz').forEach(node => {
+        n++;
+        if (!node.querySelector('.pz-diagram svg')) bad.push('no svg ' + (node.dataset.alg || ''));
+        if (node.dataset.alg && node.dataset.mode !== 'after') {
+          algs++;
+          const m = UI.get(node.dataset.puzzle), st = node._states[node._states.length - 1];
+          if (!m.isSolved(st)) bad.push('alg does not solve its diagram: ' + node.dataset.alg);
+          if (m.isSolved(node._states[0])) bad.push('case already solved: ' + node.dataset.alg);
+        }
+      });
+      return { n, algs, bad, sections: document.querySelectorAll('.section-bar a').length };
+    });
+    ok(r.n > 4 && r.bad.length === 0, `${name}: all ${r.n} diagrams draw, and each of the ${r.algs} algorithms solves the case it shows (step-through simulated)`, r.bad.join('; '));
+    // gating with spoilers hidden (the default)
+    await p.evaluate(() => { localStorage.removeItem('cc-spoilers'); localStorage.removeItem('cc-revealed'); }); await p.reload({ waitUntil: 'networkidle0' }); await sleep(200);
+    const g0 = await p.evaluate(() => { const gates = [...document.querySelectorAll('.gate')]; return { gates: gates.length, hidden: gates.every(g => [...g.querySelectorAll(':scope > .hint > .hint-body')].every(b => b.hidden)), firstEnabled: gates.every(g => !g.querySelector('.hint-btn').disabled), laterDisabled: gates.every(g => [...g.querySelectorAll('.hint-btn')].slice(1).every(b => b.disabled)), bar: !!document.querySelector('.spoiler-bar') }; });
+    ok(g0.gates >= 3 && g0.hidden && g0.firstEnabled && g0.laterDisabled && g0.bar, `${name}: ${g0.gates} steps start hidden; only the first hint of each is unlocked`);
+    if (name === 'megaminx') {
+      const gid = await p.evaluate(() => { const g = [...document.querySelectorAll('.gate')].find(x => x.querySelectorAll('.hint').length >= 3); g.querySelector('.hint-btn').click(); return g.id; });
+      const g1 = await p.evaluate((id) => { const g = document.getElementById(id); const hs = [...g.querySelectorAll(':scope > .hint')]; return { first: !hs[0].querySelector('.hint-body').hidden, second: hs[1].querySelector('.hint-body').hidden && !hs[1].querySelector('.hint-btn').disabled, third: hs[2].querySelector('.hint-btn').disabled }; }, gid);
+      ok(g1.first && g1.second && g1.third, 'revealing a hint opens it and unlocks only the next one (progressive)');
+      await p.reload({ waitUntil: 'networkidle0' }); await sleep(200);
+      ok(await p.evaluate((id) => !document.getElementById(id).querySelector('.hint-body').hidden && JSON.parse(localStorage.getItem('cc-revealed'))[id] === 1, gid), 'revealed hints are remembered after a reload');
+      await p.evaluate((id) => document.getElementById(id).querySelector('.gate-reset').click(), gid);
+      ok(await p.evaluate((id) => document.getElementById(id).querySelector('.hint-body').hidden, gid), '"Hide these hints again" closes them');
+      await p.click('.spoiler-bar .sb-toggle'); await sleep(150);
+      ok(await p.evaluate(() => localStorage.getItem('cc-spoilers') === 'show' && [...document.querySelectorAll('.hint-body')].every(b => !b.hidden)), '"Show everything" opens every step and saves the setting');
+      await p.click('.spoiler-bar .sb-reset'); await sleep(150);
+      ok(await p.evaluate(() => localStorage.getItem('cc-spoilers') === 'hide' && [...document.querySelectorAll('.hint-body')].every(b => b.hidden)), '"Hide all on this page" hides them again');
+      // tapping a move in a revealed diagram steps the puzzle
+      await p.evaluate(() => localStorage.setItem('cc-spoilers', 'show')); await p.reload({ waitUntil: 'networkidle0' }); await sleep(200);
+      const step = await p.evaluate(() => { const n = [...document.querySelectorAll('.pz')].find(x => x.querySelectorAll('.pmv').length >= 4); const before = n.querySelector('.pz-diagram').innerHTML; n.querySelectorAll('.pmv')[2].click(); return { pos: n._pos, changed: n.querySelector('.pz-diagram').innerHTML !== before, count: n.querySelector('.pz-count').textContent }; });
+      ok(step.pos === 3 && step.changed && /3 \//.test(step.count), 'tapping a move in a puzzle diagram shows the puzzle after that move');
+      await p.evaluate(() => localStorage.removeItem('cc-spoilers'));
+    }
+    await p.close();
+  }
+  {
+    const p = await open('puzzles.html');
+    const r = await p.evaluate(() => ({ cards: document.querySelectorAll('.puzzle-card').length, pics: document.querySelectorAll('.puzzle-card svg').length, links: [...document.querySelectorAll('.puzzle-card a')].map(a => a.getAttribute('href')) }));
+    ok(r.cards === 7 && r.pics >= 7 && ['2x2.html', '4x4.html', '5x5.html', 'pyraminx.html', 'square-1.html', 'megaminx.html', 'timer.html#minx'].every(h => r.links.includes(h)), 'My Puzzles lists all 7 puzzles with pictures, guide and timer links');
+    await p.click('input[data-spoiler-setting]'); await sleep(100);
+    ok(await p.evaluate(() => localStorage.getItem('cc-spoilers') === 'show'), 'the global "show every step" switch saves the setting');
+    const q = await open('2x2.html');
+    ok(await q.evaluate(() => [...document.querySelectorAll('.hint-body')].every(b => !b.hidden)), '…and guides then open with every step showing');
+    await q.evaluate(() => localStorage.removeItem('cc-spoilers')); await q.close(); await p.close();
+  }
+  {
+    const p = await open('index.html');
+    await p.evaluate(() => { localStorage.removeItem('cc-gate-index'); localStorage.removeItem('cc-spoilers'); }); await p.reload({ waitUntil: 'networkidle0' });
+    const off = await p.evaluate(() => ({ gates: document.querySelectorAll('.gate.auto').length, open: [...document.querySelectorAll('.hint-body')].every(b => !b.hidden) }));
+    ok(off.gates >= 7 && off.open, `3x3 beginner guide: ${off.gates} steps have an optional gate, open by default`);
+    await p.click('.spoiler-bar .sb-toggle'); await sleep(150);
+    const on = await p.evaluate(() => ({ hidden: [...document.querySelectorAll('.hint-body')].every(b => b.hidden), goalsVisible: [...document.querySelectorAll('main > h2 + p')].every(x => x.offsetParent !== null) }));
+    ok(on.hidden && on.goalsVisible, '3x3 try-first mode hides each step but keeps its goal visible');
+    await p.reload({ waitUntil: 'networkidle0' });
+    ok(await p.evaluate(() => [...document.querySelectorAll('.hint-body')].every(b => b.hidden)), '3x3 try-first mode is remembered');
+    await p.evaluate(() => document.querySelector('.hint-btn').click()); await sleep(100);
+    ok(await p.evaluate(() => !document.querySelector('.hint-body').hidden && !!document.querySelector('.hint-body .alg svg')), 'revealing a 3x3 step shows its diagrams');
+    await p.evaluate(() => { localStorage.removeItem('cc-gate-index'); localStorage.removeItem('cc-revealed'); });
+    await p.close();
+  }
+  {
+    // the move popup must stay open after a tap (touch screens)
+    const p = await open('index.html', { mobile: true });
+    await p.evaluate(() => { const h = document.getElementById('step3'); window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY + 180); }); await sleep(200);
+    const mv = (await p.$$('#step3 ~ .gate .algs .mv'))[3]; await mv.tap(); await sleep(150);
+    const shown1 = await p.evaluate(() => document.querySelector('.move-popup').classList.contains('show'));
+    await sleep(1500);
+    const shown2 = await p.evaluate(() => document.querySelector('.move-popup').classList.contains('show') && !!document.querySelector('.move-popup svg'));
+    ok(shown1 && shown2, 'tapping a move on a touch screen opens the popup and it stays open (checked 1.5 s later)');
+    await p.touchscreen.tap(20, 300); await sleep(300);
+    ok(await p.evaluate(() => !document.querySelector('.move-popup').classList.contains('show')), 'tapping elsewhere closes the popup');
+    await p.close();
+  }
+
   console.log('\nTimer');
   {
     const p = await open('timer.html');
@@ -314,6 +396,45 @@ async function browserTests(base) {
     const scr = await p.evaluate(() => document.getElementById('scramble').textContent);
     ok(kind === 'random-state' && C.parse(scr).length >= 15, `random-state scrambles arrive from the solver worker (${C.parse(scr).length} moves)`);
     ok(await p.evaluate(() => !!document.querySelector('#scramble-preview svg')), 'scramble preview net is drawn');
+    // puzzle selector: separate sessions, scrambles and previews per puzzle
+    const pz = await open('timer.html');
+    await pz.evaluate(() => { localStorage.removeItem('cc-timer'); }); await pz.reload({ waitUntil: 'networkidle0' });
+    await pz.select('#inspection', '0');
+    const btns = await pz.evaluate(() => [...document.querySelectorAll('#puzzle-pick button')].map(b => b.textContent));
+    ok(btns.join() === '3x3,2x2,4x4,5x5,Pyraminx,Square-1,Megaminx', 'timer has a 7-puzzle selector');
+    const solveP = async (ms) => { await pz.keyboard.down('Space'); await pz.keyboard.up('Space'); await sleep(ms); await pz.keyboard.down('Space'); await sleep(50); await pz.keyboard.up('Space'); await sleep(350); };
+    await solveP(300);
+    const prevs = {};
+    for (const id of ['222', '444', '555', 'pyram', 'sq1', 'minx']) {
+      await pz.click(`#puzzle-pick button[data-puzzle="${id}"]`); await sleep(200);
+      prevs[id] = await pz.evaluate(() => ({ svg: !!document.querySelector('#scramble-preview svg'), scr: document.getElementById('scramble').textContent, times: document.querySelectorAll('#times li').length, hash: location.hash }));
+    }
+    ok(Object.values(prevs).every(v => v.svg && v.scr.length > 5 && v.times === 0), 'every puzzle shows its own scramble and preview, with its own empty session');
+    ok(/\n/.test(prevs.minx.scr) && /\//.test(prevs.sq1.scr) && /w/.test(prevs['444'].scr) && /^[ULRBulrb' ]+$/.test(prevs.pyram.scr), 'scrambles use each puzzle\'s notation (Megaminx lines, Square-1 slashes, 4x4 wide moves, Pyraminx tips)');
+    await pz.click('#puzzle-pick button[data-puzzle="222"]'); await sleep(200);
+    let k2 = ''; for (let i = 0; i < 30 && k2 !== 'random-state'; i++) { await sleep(400); await pz.click('#new-scramble'); k2 = await pz.evaluate(() => document.querySelector('.scr-kind').textContent); }
+    ok(k2 === 'random-state', '2x2 random-state scrambles arrive from the puzzle worker');
+    await pz.click('#puzzle-pick button[data-puzzle="pyram"]'); await sleep(200);
+    let kp = ''; for (let i = 0; i < 30 && kp !== 'random-state'; i++) { await sleep(400); await pz.click('#new-scramble'); kp = await pz.evaluate(() => document.querySelector('.scr-kind').textContent); }
+    ok(kp === 'random-state', 'Pyraminx random-state scrambles arrive from the puzzle worker');
+    await pz.click('#puzzle-pick button[data-puzzle="222"]'); await sleep(200);
+    await solveP(250); await solveP(250);
+    const d = await pz.evaluate(() => JSON.parse(localStorage.getItem('cc-timer')));
+    ok(d.byPuzzle['222'].sessions[0].times.length === 2 && d.byPuzzle['333'].sessions[0].times.length === 1 && d.puzzle === '222', 'solves are saved to the selected puzzle only (2x2: 2, 3x3: 1)');
+    await pz.reload({ waitUntil: 'networkidle0' });
+    ok(await pz.evaluate(() => window.CCTimer.getPuzzle() === '222' && document.querySelectorAll('#times li').length === 2 && document.querySelector('#puzzle-pick [aria-pressed="true"]').dataset.puzzle === '222'), 'selected puzzle and its times come back after a reload');
+    await pz.click('#puzzle-pick button[data-puzzle="333"]'); await sleep(200);
+    ok(await pz.evaluate(() => document.querySelectorAll('#times li').length === 1 && document.querySelector('[data-stat="Solves"]').textContent === '1 / 1'), 'switching back to 3x3 shows only 3x3 times and stats');
+    await pz.evaluate(() => { location.hash = 'sq1'; }); await sleep(300);
+    ok(await pz.evaluate(() => window.CCTimer.getPuzzle() === 'sq1'), 'timer.html#sq1 opens the Square-1 timer (links from the guides)');
+    await pz.goto(base + 'faq.html'); await pz.goto(base + 'timer.html#pyram', { waitUntil: 'networkidle0' });
+    ok(await pz.evaluate(() => window.CCTimer.getPuzzle() === 'pyram'), 'opening timer.html#pyram from another page selects the Pyraminx');
+    // old single-puzzle data migrates into 3x3
+    await pz.evaluate(() => localStorage.setItem('cc-timer', JSON.stringify({ sessions: [{ id: 's1', name: 'Old', times: [{ ms: 20000, pen: null, scr: 'R', at: 1 }] }], current: 's1', settings: { inspection: 0, sound: false, penalties: true, hide: false } })));
+    await pz.goto(base + 'faq.html'); await pz.goto(base + 'timer.html#333', { waitUntil: 'networkidle0' });
+    ok(await pz.evaluate(() => { const d = JSON.parse(localStorage.getItem('cc-timer')); return d.byPuzzle['333'].sessions[0].name === 'Old' && document.querySelectorAll('#times li').length === 1 && d.settings.inspection === 0; }), 'times saved before this update are kept as 3x3 times');
+    await pz.evaluate(() => localStorage.removeItem('cc-timer'));
+    await pz.close();
     // touch start/stop on mobile
     const pm = await open('timer.html', { mobile: true });
     await pm.select('#inspection', '0');
@@ -414,6 +535,11 @@ async function browserTests(base) {
     await p.goto(base + 'timer.html', { waitUntil: 'load' }); await p.select('#inspection', '0');
     await p.keyboard.down('Space'); await p.keyboard.up('Space'); await sleep(400); await p.keyboard.down('Space'); await p.keyboard.up('Space'); await sleep(200);
     ok(await p.evaluate(() => document.querySelectorAll('#times li').length) >= 1, 'timer works offline');
+    await p.goto(base + 'megaminx.html', { waitUntil: 'load' }); await sleep(400);
+    ok(await p.evaluate(() => document.querySelectorAll('.pz.rendered svg').length > 20), 'puzzle guide diagrams render offline');
+    await p.goto(base + 'timer.html#222', { waitUntil: 'load' });
+    let ko = ''; for (let i = 0; i < 30 && ko !== 'random-state'; i++) { await sleep(400); await p.click('#new-scramble'); ko = await p.evaluate(() => document.querySelector('.scr-kind').textContent); }
+    ok(ko === 'random-state', '2x2 random-state scrambles work offline (puzzle worker cached)');
     ok(offErr.length === 0, 'no script errors while offline', offErr.join(' | '));
     await ctx.close();
   }
@@ -442,6 +568,18 @@ async function browserTests(base) {
     ['solver.html', 'mobile-solver.png', { mobile: true }, 'solve'],
     ['notation.html', 'mobile-notation.png', { mobile: true }, '#faces'],
     ['index.html', 'mobile-dark-mode.png', { mobile: true }, 'dark'],
+    ['puzzles.html', 'desktop-my-puzzles.png', {}, null],
+    ['megaminx.html', 'desktop-megaminx-gates.png', {}, 'gates'],
+    ['megaminx.html', 'desktop-megaminx-columns.png', {}, 'columns'],
+    ['square-1.html', 'desktop-square-1-cubeshape.png', {}, 'sq1shape'],
+    ['timer.html#minx', 'desktop-timer-megaminx.png', {}, 'ptimer'],
+    ['puzzles.html', 'mobile-my-puzzles.png', { mobile: true }, null],
+    ['2x2.html', 'mobile-2x2-gate.png', { mobile: true }, 'gate2'],
+    ['2x2.html', 'mobile-2x2-oll.png', { mobile: true }, 'oll2'],
+    ['pyraminx.html', 'mobile-pyraminx-last.png', { mobile: true }, 'pyralast'],
+    ['square-1.html', 'mobile-square-1-parity.png', { mobile: true }, 'sq1parity'],
+    ['4x4.html', 'mobile-4x4-parity.png', { mobile: true }, 'p4'],
+    ['timer.html#sq1', 'mobile-timer-square-1.png', { mobile: true }, 'ptimer'],
   ];
   for (const [pg, file, opts, action] of shots) {
     const p = await open(pg, opts);
@@ -449,10 +587,22 @@ async function browserTests(base) {
     if (action === 'timer') { await p.evaluate(() => { const d = { sessions: [{ id: 's1', name: 'Session 1', times: [14320, 12880, 15410, 11960, 13270, 16020, 12450, 13900].map((ms, i) => ({ ms, pen: i === 5 ? '+2' : null, scr: "R U R' U'", at: Date.now() })) }], current: 's1', settings: { inspection: 15, sound: true, penalties: true, hide: false } }; localStorage.setItem('cc-timer', JSON.stringify(d)); }); await p.reload({ waitUntil: 'networkidle0' }); await sleep(1500); }
     if (action === 'solve') { await p.click('#random'); await sleep(300); await p.click('#solve'); await p.waitForFunction(() => window.CC.lastSolution, { timeout: 30000 }); await p.evaluate(() => document.querySelector('#solution-player')._x = 1); await p.evaluate(() => { const pl = document.querySelector('#solution-player .player'); }); await sleep(300); if (opts.mobile) await p.evaluate(() => window.scrollTo(0, 300)); }
     if (action === 'menu') { await p.tap('.menu-btn'); await sleep(400); }
-    if (action === 'popup') { await p.evaluate(() => { const h = document.getElementById('step3'); window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY + 180); }); await sleep(200); const s = await p.$$('#step3 ~ .algs .mv'); await s[3].tap(); await sleep(300); }
+    const scrollTo = async (sel, off) => { await p.evaluate((sel, off) => { const el = document.querySelector(sel); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - off); }, sel, off); await sleep(300); };
+    const reveal = async (gate, n, spoilers) => { await p.evaluate((gate, n, sp) => { localStorage.setItem('cc-spoilers', sp || 'hide'); const r = {}; if (gate) r[gate] = n; localStorage.setItem('cc-revealed', JSON.stringify(r)); }, gate, n, spoilers); await p.reload({ waitUntil: 'networkidle0' }); await sleep(500); };
+    if (action === 'gates') { await reveal('g-minx-columns', 1); await scrollTo('#columns', 90); }
+    if (action === 'columns') { await reveal(null, 0, 'show'); await scrollTo('#columns', 90); await p.evaluate(() => { const b = document.querySelector('#g-minx-columns .pz .pmv:nth-child(4)'); if (b) b.click(); }); await sleep(200); }
+    if (action === 'sq1shape') { await reveal('g-sq1-shape', 4); await scrollTo('#g-sq1-shape .hint:nth-of-type(4)', 90); }
+    if (action === 'gate2') { await reveal('g-222-oll', 1); await scrollTo('#oll', 70); }
+    if (action === 'oll2') { await reveal('g-222-oll', 3); await scrollTo('#g-222-oll .pzs', 120); }
+    if (action === 'pyralast') { await reveal('g-pyram-last', 3); await scrollTo('#g-pyram-last .pzs', 120); }
+    if (action === 'sq1parity') { await reveal('g-sq1-parity', 2); await scrollTo('#g-sq1-parity .pzs', 120); }
+    if (action === 'p4') { await reveal('g-444-ollp', 2); await scrollTo('#g-444-ollp .pz', 120); }
+    if (action === 'ptimer') { await p.evaluate(() => { const mk = (a) => a.map((ms, i) => ({ ms, pen: null, scr: '', at: Date.now() })); const d = JSON.parse(localStorage.getItem('cc-timer') || '{}'); const id = location.hash.slice(1); d.puzzle = id; d.byPuzzle = d.byPuzzle || {}; d.byPuzzle[id] = { sessions: [{ id: 's1', name: 'Session 1', times: mk(id === 'minx' ? [192340, 178810, 201550, 185020, 176400] : [41230, 38760, 52110, 36980, 44500]) }], current: 's1' }; localStorage.setItem('cc-timer', JSON.stringify(d)); }); await p.reload({ waitUntil: 'networkidle0' }); await sleep(800); }
+    if (action === 'popup') { await p.evaluate(() => { const h = document.getElementById('step3'); window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY + 180); }); await sleep(200); const s = await p.$$('#step3 ~ .gate .algs .mv'); await s[3].tap(); await sleep(300); }
     if (action === 'player') { await p.evaluate(() => { const h = document.getElementById('example'); window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 60); }); await sleep(200); await p.tap('[data-player] [data-a="play"]'); await sleep(3200); }
     if (action === 'dark') { await p.evaluate(() => { document.documentElement.dataset.theme = 'dark'; const h = document.getElementById('step4'); window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 110); }); await sleep(300); }
     await p.screenshot({ path: path.join(SHOTS, file) });
+    await p.evaluate(() => { localStorage.removeItem('cc-spoilers'); localStorage.removeItem('cc-revealed'); });
     console.log('  saved screenshots/' + file);
     await p.close();
   }

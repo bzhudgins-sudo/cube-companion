@@ -278,6 +278,7 @@
     var fromHash = location.hash.slice(1);
     if (PUZZLES.indexOf(fromHash) >= 0) data.puzzle = fromHash;
     setPuzzle(data.puzzle);
+    window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (PUZZLES.indexOf(h) >= 0 && h !== data.puzzle) setPuzzle(h); });
     if (window.CubeWorker && typeof Worker !== 'undefined') { window.CubeWorker.warm(); refill(); }
     $('new-scramble').addEventListener('click', function (e) { nextScramble(); e.currentTarget.blur(); });
 
