@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solver · Cube Companion</title>
+<meta name="description" content="Enter your cube colours and get a solution.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cube Companion">
+<link rel="stylesheet" href="css/app.css?v=8edf4e20">
+<script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/cube-core.js?v=8edf4e20" defer></script>
+<script src="js/cube-svg.js?v=8edf4e20" defer></script>
+<script src="js/cube3d.js?v=8edf4e20" defer></script>
+<script src="js/app.js?v=8edf4e20" defer></script>
+<script src="js/worker-client.js?v=8edf4e20" defer></script>
+<script src="js/solver.js?v=8edf4e20" defer></script>
+</head>
+<body class="page-solver">
+<main class="wide solver-page">
+<h1>Solver</h1>
+<p class="lead">Stuck? Enter the colours on your cube and get a short solution (usually 20 moves or fewer), then watch it step by step in 3D.</p>
+<div class="callout"><strong>Hold your cube with the white centre on top and the green centre facing you.</strong> Pick a colour below, then tap stickers to paint them. The centres are fixed. In the layout, the middle row is Left · Front · Right · Back as you turn the cube to the right, Up sits above Front, and Down sits below Front.</div>
+
+<div class="solver-grid">
+<section class="card">
+  <div class="palette" role="radiogroup" aria-label="Paint colour"></div>
+  <div class="net-input" id="net-input" aria-label="Cube colour input"></div>
+  <p class="counts" id="counts" aria-live="polite"></p>
+  <div class="row-btns">
+    <button type="button" class="btn primary" id="solve">Solve</button>
+    <button type="button" class="btn" id="random">Random scramble</button>
+    <button type="button" class="btn" id="reset">Solved cube</button>
+    <button type="button" class="btn" id="clear">Clear colours</button>
+  </div>
+  <form class="moves-form" id="moves-form">
+    <label for="moves-in">…or type a scramble to set up the cube:</label>
+    <div class="moves-row"><input type="text" id="moves-in" placeholder="e.g. R U R' U' F2 D" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit" class="btn">Apply</button></div>
+  </form>
+  <p class="solver-msg" id="solver-msg" role="status"></p>
+</section>
+<section class="card">
+  <h2 class="mini">Solution</h2>
+  <p id="solution-text" class="solution-text muted">Enter your cube and press Solve.</p>
+  <div id="solution-player"></div>
+</section>
+</div>
+<p class="muted small-print">The solver uses Herbert Kociemba's two-phase algorithm (cube.js, MIT licence) and runs entirely on your device, even offline. The first solve takes a few seconds while it builds its lookup tables.</p>
+</main>
+</body>
+</html>

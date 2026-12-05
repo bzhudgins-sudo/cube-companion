@@ -1,0 +1,52 @@
+<main data-sections>
+<h1>Notation</h1>
+<p class="lead">Cubers write moves down with a simple set of letters. Learn these and you can follow any algorithm in this app (or anywhere else).</p>
+
+<h2 id="faces" data-short="Face turns">Face turns</h2>
+<p>There are six faces, each with a letter:</p>
+<ul>
+<li><strong>U</strong>: Up (top)</li>
+<li><strong>D</strong>: Down (bottom)</li>
+<li><strong>L</strong>: Left</li>
+<li><strong>R</strong>: Right</li>
+<li><strong>F</strong>: Front (facing you)</li>
+<li><strong>B</strong>: Back</li>
+</ul>
+<p>A sequence of moves is called an <strong>algorithm</strong>. Read it left to right and do each move in turn:</p>
+<ul>
+<li>A letter on its own, like <code>R</code>, means turn that face <strong>90° clockwise</strong>.</li>
+<li>A letter with an apostrophe, like <code>R'</code> (say "R prime"), means turn it <strong>90° anticlockwise</strong>.</li>
+<li>A letter with a 2, like <code>R2</code>, means turn it <strong>180°</strong>. Either direction works.</li>
+</ul>
+<p>Try this one on a solved cube. Do each face twice and you'll get a classic checkerboard pattern:</p>
+<div class="pics"><figure class="pic" data-moves="R2 L2 U2 D2 F2 B2" data-caption="The result"></figure></div>
+<div class="algs"><div class="alg" data-moves="" data-alg="R2 L2 U2 D2 F2 B2" data-label="Checkerboard"></div></div>
+<div class="callout"><strong>The golden rule: clockwise means as if you're looking straight at that face.</strong> For F that's easy. But <code>D</code> is clockwise as seen from <em>underneath</em>, so if you're looking down from the top, it looks anticlockwise. The same goes for L and B. Use the buttons below to see exactly how each move turns a solved cube.</div>
+<div class="notation-box card" data-moves="U D L R F B U' D' L' R' F' B' U2 D2 L2 R2 F2 B2"></div>
+
+<h2 id="advanced" data-short="Rotations & slices">Rotations and slice moves</h2>
+<p>The speedcubing method and the algorithm tables use a few more symbols:</p>
+<ul>
+<li><strong>x</strong>: turn the <em>whole cube</em> the same way as <code>R</code></li>
+<li><strong>y</strong>: turn the whole cube the same way as <code>U</code></li>
+<li><strong>z</strong>: turn the whole cube the same way as <code>F</code></li>
+<li><strong>M</strong>: the middle slice between L and R, turned the same way as <code>L</code></li>
+<li><strong>E</strong>: the middle slice between U and D, turned the same way as <code>D</code></li>
+<li><strong>S</strong>: the middle slice between F and B, turned the same way as <code>F</code></li>
+</ul>
+<p>E and S rarely come up. They're awkward to do and can usually be swapped for other moves.</p>
+<div class="notation-box card" data-moves="x y z M E S x' y' z' M' E' S' x2 y2 z2 M2 E2 S2"></div>
+
+<h2 id="wide" data-short="Wide moves">Wide (two-layer) moves</h2>
+<p>A <strong>lowercase</strong> letter means turn the face <em>and</em> the middle layer next to it together, so two layers at once. For example, <code>r</code> is <code>R</code> plus the middle slice. You'll sometimes see these written as <code>Rw</code>, <code>Uw</code>, and so on, which means the same thing.</p>
+<div class="notation-box card" data-moves="u d l r f b u' d' l' r' f' b' u2 d2 l2 r2 f2 b2"></div>
+
+<h2 id="extras" data-short="Brackets & triggers">Brackets and triggers</h2>
+<p><strong>Brackets</strong>, like <code>(R U R')</code>, don't change the moves. They just group them into chunks that are easier to read and remember.</p>
+<p><strong>Triggers</strong> are short sequences that show up again and again. This app colours the three most common ones:</p>
+<ul>
+<li><span class="trig-chip red">R U R' U'</span>: the most common trigger in cubing (often nicknamed the "sexy move")</li>
+<li><span class="trig-chip blue">R' F R F'</span>: the "sledgehammer"</li>
+<li><span class="trig-chip green">R U R' U</span>: the start of the "Sune" algorithm</li>
+</ul>
+</main>

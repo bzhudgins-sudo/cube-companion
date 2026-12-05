@@ -1,0 +1,56 @@
+<main>
+<h1>FAQ</h1>
+
+<details class="faq" id="alg-not-working" open><summary>An algorithm isn't working!</summary>
+<p>Nine times out of ten it's a notation slip. The usual mix-ups are <code>D</code> vs <code>D'</code>, and <code>B</code> vs <code>B'</code>. Remember that clockwise always means <em>as if you're looking straight at that face</em>, which for D means from underneath. The <a href="notation.html">Notation page</a> has a button for every move so you can check.</p>
+<p>Some other things to check:</p>
+<ul>
+<li>Are you holding the cube the same way as the picture? Tap the picture to watch the algorithm in 3D, or tap through the moves one at a time and compare each step with your cube.</li>
+<li>Did you skip or repeat a move? Long algorithms are easier when you split them at the brackets.</li>
+<li>If it still won't work, your cube may be unsolvable. See the next question.</li>
+</ul></details>
+
+<details class="faq" id="unsolvable"><summary>How do I know if my cube is unsolvable, and how do I fix it?</summary>
+<p>If a cube is taken apart and put back together at random, there's only about a 1 in 12 chance it can still be solved. Peeling off stickers and putting them back in the wrong places causes the same problem. You usually won't notice until the last layer, when you see something like this:</p>
+<div class="pics">
+<figure class="pic bad" data-setup="z2" data-view="oll" data-show="ycross" data-swap="7-19" data-caption="One edge flipped (Step 4)"></figure>
+<figure class="pic bad" data-setup="z2" data-show="all" data-swap="8-9-20" data-moves="" data-caption="One corner twisted"></figure>
+<figure class="pic bad" data-setup="z2" data-view="ll" data-show="all" data-moves="" data-swap="1-7,46-19" data-caption="Just two edges swapped"></figure>
+</div>
+<p>Each of these needs a single piece flipped, twisted, or swapped on its own, and no sequence of turns can do that. The good news is it's easy to fix:</p>
+<ol>
+<li>Turn the top face about 45° so it sits at an angle.</li>
+<li>Push a thumb (or something flat and stiff) under one of the top-layer edge pieces, and gently lever it out.</li>
+<li>Once one piece is out, the rest come apart easily. Put them all back in the solved position.</li>
+</ol>
+<p>Some speed cubes have adjustable tension or magnets, so be gentle and check the maker's instructions. If someone has moved the stickers, you'll need to peel them off and put them back in the right places.</p>
+<p><strong>Came here from the beginner's guide?</strong> Don't give up! Scramble the newly reassembled cube and go through the steps again. You know what you're doing now.</p></details>
+
+<details class="faq" id="step7"><summary>Step 7 of the beginner's guide isn't working. What's wrong?</summary>
+<p>Step 7 trips up more people than any other step, because it makes the cube look like it's falling apart. Here are the common mistakes:</p>
+<ul>
+<li><strong>Mixing up D and D'.</strong> <code>D</code> is clockwise when you look at the bottom face from underneath. From above, it looks like the bottom layer is moving to the left.</li>
+<li><strong>Turning the whole cube between corners.</strong> After fixing one corner, only turn the <em>top layer</em> (U or U') to bring the next corner to the front-right-top. If you rotate the whole cube, the bottom layers won't come back.</li>
+<li><strong>Stopping early.</strong> Always finish a full <code>R' D' R D</code> set, including the last <code>D</code>. The corner turns yellow side up on the <code>R</code>, but you still need that final <code>D</code>.</li>
+<li><strong>Stopping in the middle of a corner.</strong> Keep repeating <code>R' D' R D</code> until that corner is yellow side up, even when the bottom looks scrambled.</li>
+</ul>
+<p>Watch the <a href="index.html#example">example solve</a>, which shows the whole of Step 7 move by move.</p></details>
+
+<details class="faq" id="which-cube"><summary>Which cube should I buy?</summary>
+<p>For learning, any cube is fine. But a modern "speed cube" turns much more smoothly than the classic brand-name cube, catches less, and makes everything easier, and many are inexpensive. Magnetic cubes feel more stable and are popular with speedcubers at every level. Well-known brands include GAN, MoYu, QiYi, and X-Man. A budget magnetic 3×3 is a great place to start.</p></details>
+
+<details class="faq" id="offline"><summary>Does this app work without the internet?</summary>
+<p>Yes. After you've opened it once, every page, the timer, and the solver work offline. On an iPhone or iPad, tap the <strong>Share</strong> button in Safari and choose <strong>Add to Home Screen</strong> to install it like an app.</p></details>
+
+<details class="faq" id="data"><summary>Where are my times and "learned" checkmarks stored?</summary>
+<p>They're saved on your device, in your browser's storage. Nothing is sent anywhere. Clearing your browser data will delete them, so use <strong>Export CSV</strong> on the Timer page if you want a backup.</p></details>
+
+<details class="faq" id="print"><summary>Can I print the guides?</summary>
+<p>Yes. Use your browser's Print option. The menus and buttons are hidden automatically when you print.</p></details>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function openHash() { var h = location.hash && document.querySelector(location.hash); if (h && h.tagName === 'DETAILS') { h.open = true; h.scrollIntoView(); } }
+  openHash(); window.addEventListener('hashchange', openHash);
+});
+</script>

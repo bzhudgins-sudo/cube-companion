@@ -1,0 +1,49 @@
+<main class="wide timer-page">
+<h1>Timer</h1>
+<p class="timer-intro">Tap the timer or press <kbd>Space</kbd> to start and stop. Competitions give you <strong>15 seconds of inspection</strong> to study the cube first, so it's worth practising with that turned on. Hold the cube with <strong>white on top and green in front</strong> when you scramble (that's the official competition orientation).</p>
+
+<section class="scramble-box card" aria-label="Scramble">
+  <div class="scramble-head"><span class="label">Scramble</span><span class="scr-kind muted"></span>
+    <button type="button" class="btn small" id="new-scramble" aria-label="New scramble">↻ New</button></div>
+  <div id="scramble" class="scramble-text" aria-live="polite">…</div>
+  <div class="scramble-preview" id="scramble-preview" aria-hidden="true"></div>
+</section>
+
+<section class="timer-wrap" id="timer-wrap">
+  <button type="button" id="time" class="time-btn" aria-describedby="timer-status">
+    <span id="time-value" class="time-value">0.00</span>
+    <span id="timer-status" class="time-status">Tap or press Space to start</span>
+  </button>
+  <button type="button" id="fullscreen" class="fs-btn" aria-label="Enter fullscreen mode" title="Fullscreen">⤢</button>
+</section>
+
+<div class="timer-grid">
+<section class="card">
+  <h2 class="mini">Statistics <span class="muted" id="session-count"></span></h2>
+  <table class="stats" id="stats"><tbody></tbody></table>
+</section>
+<section class="card">
+  <div class="times-head"><h2 class="mini">Times</h2>
+    <label class="session">Session <select id="session"></select></label>
+    <button type="button" class="btn small" id="session-new">+ New</button>
+    <button type="button" class="btn small" id="session-rename">Rename</button>
+  </div>
+  <ol id="times" class="times" reversed></ol>
+  <p class="muted empty" id="times-empty">Your solve times will appear here.</p>
+  <div class="row-btns">
+    <button type="button" class="btn" id="cleartimes" disabled>Clear times</button>
+    <button type="button" class="btn" id="export" disabled>Export CSV</button>
+    <button type="button" class="btn" id="session-delete">Delete session</button>
+  </div>
+</section>
+<section class="card settings">
+  <h2 class="mini">Settings</h2>
+  <label>Inspection time
+    <select id="inspection"><option value="0">Off</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds (competition)</option></select></label>
+  <label class="switch"><input type="checkbox" id="soundToggle" checked> Play sounds</label>
+  <label class="switch"><input type="checkbox" id="penaltyToggle" checked> Competition penalties (+2 / DNF for going over inspection)</label>
+  <label class="switch"><input type="checkbox" id="hideToggle"> Hide time while solving</label>
+  <p class="muted small-print">Times are saved on this device only.</p>
+</section>
+</div>
+</main>

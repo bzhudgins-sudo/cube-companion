@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedcubing Guide (CFOP) · Cube Companion</title>
+<meta name="description" content="Learn the CFOP speedcubing method.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cube Companion">
+<link rel="stylesheet" href="css/app.css?v=8edf4e20">
+<script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/cube-core.js?v=8edf4e20" defer></script>
+<script src="js/cube-svg.js?v=8edf4e20" defer></script>
+<script src="js/algdata.js?v=8edf4e20" defer></script>
+<script src="js/cube3d.js?v=8edf4e20" defer></script>
+<script src="js/app.js?v=8edf4e20" defer></script>
+</head>
+<body class="page-speedcubing">
+<main data-sections>
+<h1>Speedcubing Guide</h1>
+<p class="lead">You can solve the cube every time, and now you want to do it <em>fast</em>. This guide walks you through CFOP, the method most of the world's fastest solvers use.</p>
+<p>CFOP is named after its four stages: <strong>C</strong>ross, <strong>F</strong>2L, <strong>O</strong>LL, and <strong>P</strong>LL. It's also called the Fridrich method, after Jessica Fridrich, who helped make it popular. Top solvers use it to finish in well under 10 seconds, and world records using it are in the 3-second range.</p>
+<div class="callout"><strong>Learn the <a href="index.html">Beginner's Guide</a> first.</strong> CFOP builds on it. You don't have to learn this page in order, either: pick up one piece at a time and keep using the beginner steps for everything else until the new part feels natural.</div>
+<p>From here on, the cube is shown the way you'll hold it for most of a CFOP solve: <strong>white cross on the bottom, yellow on top</strong>.</p>
+
+<h2 id="cross" data-short="1 · Cross">Step 1 – The Cross (on the Bottom)</h2>
+<p>You still start with the white cross, but now you build it <strong>on the bottom</strong> instead of the top.</p>
+<div class="pics"><figure class="pic good" data-setup="x2" data-view="under" data-show="wcross" data-caption="The white cross, seen from underneath"></figure></div>
+<p>Why bother? Building it on the bottom means you never have to flip the cube over after the cross, and you can see the top layer, where the pieces for the next step are, while you work. It feels awkward at first, because the moves you memorised for the top are now upside down. That's normal. Stick with it, and it will click.</p>
+<p>If your bottom cross is slow at first, that's fine. Keep practising it while you learn the other steps. F2L (the next step) is a great way to build the "feel" for moving pieces where you want them, and that skill feeds straight back into the cross.</p>
+<h3>Some examples</h3>
+<p>An edge in the top layer, right above its spot, just needs a half turn:</p>
+<div class="algs"><div class="alg" data-setup="x2" data-view="under" data-show="WB" data-target="WB" data-alg="F2"></div></div>
+<p>The real trick is solving <strong>more than one edge at a time</strong>. Here both the blue and the red cross edges get placed in three moves. Solving them one after another the obvious way takes about twice as many:</p>
+<div class="algs"><div class="alg" data-setup="x2" data-view="under" data-show="WB WR" data-target="WB WR" data-alg="F R' D'"></div></div>
+<p>Also remember that the edges don't have to be right next to their centres while you work. It's often quicker to build the cross with the bottom layer turned "wrong" and fix it with a single <code>D</code> move at the end, as long as the edges are in the right order relative to each other.</p>
+<h3>Plan it during inspection</h3>
+<p>In competitions you get 15 seconds to look at the cube before you start. Use it to plan the whole cross. With practice you'll be able to plan the cross in your head and do it in 8 moves or fewer. The <a href="timer.html">Timer</a> has an inspection countdown so you can practise this.</p>
+
+<h2 id="f2l" data-short="2 · F2L">Step 2 – F2L (First Two Layers)</h2>
+<p>In the beginner method you put in four corners, then four middle edges. In F2L you do both at once: find a white corner and the middle edge that goes next to it, join them into a <strong>pair</strong>, and put the pair into its slot in one go.</p>
+<div class="pics"><figure class="pic good" data-setup="x2" data-show="f2l" data-caption="Goal: first two layers finished"></figure></div>
+<p>The simplest case is when the pair is already joined up and just needs dropping in:</p>
+<div class="algs"><div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="R U R'"></div></div>
+<p>Most of the time the two pieces aren't paired yet. Then you do it in two parts: first set the pieces up so they join together, then insert the pair. In this one, the first bracket separates the pieces and brings them together, and the second bracket inserts them:</p>
+<div class="algs"><div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="(U' R U R') (U' R U2 R')"></div></div>
+<h3>Use your empty slots</h3>
+<p>The key rule of F2L is that building a new pair must <strong>never break a pair you've already put in</strong>. When you need room to move pieces around, use a slot that's still empty. A quick turn of the top layer before you start can often decide whether a move sequence lifts out a finished pair or harmlessly uses an empty slot.</p>
+<p>Sometimes it even pays to move pieces into an unsolved slot on purpose, because that sets up an easier case for another pair.</p>
+<p>Try to work F2L out <strong>by understanding it</strong> rather than memorising. Once you see how the pieces move, you can handle any case, including ones a table doesn't cover, like pieces stuck in the wrong slot. All 41 standard cases are on the <a href="algorithms.html#f2l">Algorithms page</a> so you can see an efficient answer to each, but use them as a reference, not as a crutch.</p>
+
+<h3 id="better-f2l">Getting better at F2L</h3>
+<h4>1. A few cases are worth memorising</h4>
+<p>For most cases, working it out is best. But for some cases, the intuitive solution is noticeably slower than a clever algorithm. These five are worth learning as algorithms:</p>
+<div class="algs">
+<div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="[r:R U R' U'] [r:R U R' U'] (R U R')"></div>
+<div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="[r:R U R' U'] U' [r:R U R' U'] (R U R')"></div>
+<div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="y' (R' U' R U) U (R' U' R U) (R' U' R)"></div>
+<div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="[r:R U R' U'] (R U' R') U d (R' U' R)"></div>
+<div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="(R U' R') d (R' U' R U') (R' U' R)"></div>
+</div>
+<p>The repeated <code>R U R' U'</code> is a <strong>trigger</strong>, a short sequence that shows up all over cubing. It's coloured <span class="trig-chip red">red</span> throughout this app. Once your hands can do it without thinking, lots of algorithms get much easier.</p>
+<h4>2. Avoid turning the whole cube</h4>
+<p>Every time you rotate the cube in your hands, you lose a moment re-gripping. Look for ways to avoid rotations. For example, these two solve the same case with the same number of moves, but the second never makes you re-grip, because <code>d</code> replaces the awkward <code>F</code> turns:</p>
+<div class="algs">
+<div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-alg="(R U' R') U (F' U' F)" data-caption="Works, but F turns are awkward"></div>
+<div class="alg" data-setup="x2" data-show="wcross WBR BR" data-target="WBR BR" data-case-from="(R U' R') U (F' U' F)" data-alg="(R U' R') d (R' U' R)" data-caption="Better: no regrip"></div>
+</div>
+<p>You also have two hands. A pair going into a <strong>left</strong> slot is usually best solved with your left hand, rather than rotating the cube so you can use your right:</p>
+<div class="algs">
+<div class="alg" data-setup="x2" data-show="wcross WBO BO" data-target="WBO BO" data-alg="(L' U L) U (L' U' L)" data-caption="Left slot, left hand: short and smooth"></div>
+</div>
+<h4>3. Slow down to speed up</h4>
+<p>The biggest F2L secret is <strong>lookahead</strong>: while your hands finish one pair, your eyes are already finding the next. If you do each pair as fast as possible and then stop to search, those pauses add up and cost you far more than slower turning ever will.</p>
+<p>A good exercise: do whole solves deliberately slowly, but <strong>never stop turning</strong>. It's hard at first. As your lookahead improves, raise the speed. Smooth and steady beats fast and jerky. Lookahead is what separates a 30-second solve from a sub-20 one.</p>
+
+<h2 id="eoll" data-short="3 · OLL edges">Step 3 – OLL Part 1: Yellow Edges</h2>
+<p>Full CFOP solves the last layer in two algorithms: <strong>OLL</strong> (Orientation of the Last Layer) turns every top piece yellow side up, and <strong>PLL</strong> (Permutation of the Last Layer) moves them all to the right places. Learning all of them means memorising 57 + 21 = 78 algorithms, which is a lot to start with.</p>
+<p>So you'll start with <strong>2-look OLL</strong> and <strong>2-look PLL</strong>: each stage is split into two easier steps. That cuts the list to just 16 algorithms, and you can swap in the full sets later.</p>
+<p>First, orient the edges so you have a yellow cross. This is the same as Step 4 of the beginner method:</p>
+<div class="pics"><figure class="pic good" data-setup="x2" data-view="oll" data-show="ycross" data-caption="Goal: yellow cross"></figure></div>
+<div class="algs">
+<div class="alg" data-setup="x2" data-view="oll" data-show="ycross" data-alg="F [r:R U R' U'] F'" data-label="Line"></div>
+<div class="alg" data-setup="x2" data-view="oll" data-show="ycross" data-alg="f [r:R U R' U'] f'" data-label="L shape (L at back-left)"></div>
+<div class="alg" data-setup="x2" data-view="oll" data-show="ycross" data-alg="R U2 (R2' F R F') U2 [b:R' F R F']" data-label="Dot"></div>
+</div>
+<p>The line and L algorithms are the beginner ones, but the L version uses <code>f</code> (a wide turn of the front two layers) to save moves. The dot algorithm goes straight to a cross instead of doing two algorithms in a row.</p>
+<p>Notice <code>R' F R F'</code> in the dot algorithm, coloured <span class="trig-chip blue">blue</span>. That's another common trigger, often called the <strong>sledgehammer</strong>. Learn to do it smoothly and you'll spot it in many other algorithms.</p>
+
+<h2 id="ocll" data-short="4 · OLL corners">Step 4 – OLL Part 2: Yellow Corners</h2>
+<p>Now orient the corners so the whole top is yellow. This step is called <strong>OCLL</strong> (Orient Corners of the Last Layer).</p>
+<div class="pics"><figure class="pic good" data-setup="x2" data-view="oll" data-caption="Goal: whole top face yellow"></figure></div>
+<p>There are seven cases. Find the picture that matches your top face (turn the top layer if needed), then do its algorithm:</p>
+<div class="algs" id="ocll-list"></div>
+
+<h2 id="cpll" data-short="5 · PLL corners">Step 5 – PLL Part 1: Corners</h2>
+<p>Next, put the four top corners in their correct positions relative to each other. This is <strong>CPLL</strong>.</p>
+<p>Look around the sides of the top layer for <strong>headlights</strong>: two corner stickers of the same colour on one side. If one side has headlights, hold it on the <strong>right</strong> and do:</p>
+<div class="algs"><div class="alg" data-setup="x2" data-view="pll" data-alg="x R2 D2 (R U R') D2 (R U' R) x'" data-label="Headlights: hold them on the right"></div></div>
+<p>If there are no headlights anywhere, two diagonal corners need swapping. You can do the algorithm above from any angle to make headlights, then do it again, or use this one, which does it in one go:</p>
+<div class="algs"><div class="alg" data-setup="x2" data-view="pll" data-alg="(F R U' R') U' (R U R' F') [r:R U R' U'] [b:R' F R F']" data-label="No headlights: diagonal swap"></div></div>
+<p>Afterwards, you may need to turn the top layer to line the corners up with their centres. If every side already has headlights, the corners are done.</p>
+
+<h2 id="epll" data-short="6 · PLL edges">Step 6 – PLL Part 2: Edges</h2>
+<p>The final step, <strong>EPLL</strong>, cycles the edges into place and solves the cube.</p>
+<p>If one side is completely solved, hold it at the front. The other three edges need to cycle either one way or the other:</p>
+<div class="algs">
+<div class="alg" data-setup="x2" data-view="pll" data-alg="(R' U R' U') R' U' (R' U R) U R2" data-label="Ub: edges cycle clockwise"></div>
+<div class="alg" data-setup="x2" data-view="pll" data-alg="R2 U' (R' U' R) U R U (R U' R)" data-label="Ua: edges cycle anticlockwise"></div>
+</div>
+<p>If no side is solved, the edges are swapped in pairs. You could use Ua or Ub twice, but these are faster:</p>
+<div class="algs">
+<div class="alg" data-setup="x2" data-view="pll" data-alg="(M2 U M2) U2 (M2 U M2)" data-label="H: swap opposite edges"></div>
+<div class="alg" data-setup="x2" data-view="pll" data-alg="R' U' R2 U [r:R U R' U'] R U R U' R U' R' U2" data-label="Z: swap neighbouring edges"></div>
+</div>
+<p>And that's a full CFOP solve. Well done!</p>
+
+<h2 id="full" data-short="Full CFOP">Moving on to full CFOP</h2>
+<p>Keep using 2-look OLL and PLL until the rest of the method is comfortable. Then start replacing them with the full one-look sets from the <a href="algorithms.html">Algorithms page</a>.</p>
+<p>Most people learn <strong>full PLL first</strong>: there are only 21 cases, and they're easier to recognise. The PLL table is grouped by type, with what we think are the easier ones first.</p>
+<p>After that, take on <strong>full OLL</strong>. The table can be sorted by shape (handy for finding your case) or by trigger (handy for memorising). Sorting by trigger shows that 22 of the 57 cases use <code>R U R' U'</code>, so learning that one trigger well gets you about 40% of the way there.</p>
+<p>Every case has many possible algorithms. The ones here were picked to be easy to learn and fast to do, but if one doesn't suit your hands, there are big community databases with alternatives (for example the speedsolving.com wiki).</p>
+<p>Happy cubing! See how you're doing with the <a href="timer.html">Timer</a>.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('ocll-list'), O = window.AlgData.OLL;
+  [27, 26, 25, 24, 22, 21, 23].forEach(function (n) {
+    var d = document.createElement('div'); d.className = 'alg'; d.dataset.setup = 'x2'; d.dataset.view = 'oll'; d.dataset.alg = O[n]; d.dataset.label = 'OLL ' + n;
+    box.appendChild(d);
+  });
+  window.CC.renderAll(box);
+});
+</script>
+</body>
+</html>

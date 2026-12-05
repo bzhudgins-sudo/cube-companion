@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beginner's Guide · Cube Companion</title>
+<meta name="description" content="Learn to solve the Rubik's Cube step by step.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cube Companion">
+<link rel="stylesheet" href="css/app.css?v=8edf4e20">
+<script>try{var t=localStorage.getItem('cc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/cube-core.js?v=8edf4e20" defer></script>
+<script src="js/cube-svg.js?v=8edf4e20" defer></script>
+<script src="js/cube3d.js?v=8edf4e20" defer></script>
+<script src="js/app.js?v=8edf4e20" defer></script>
+</head>
+<body class="page-index">
+<main data-sections>
+<h1>Beginner's Guide</h1>
+<p class="lead">Never solved a Rubik's Cube before? You'll be able to solve one by the end of this page. The method is broken into seven small steps, and each one builds on the last.</p>
+<p>Already able to solve it? Head to the <a href="speedcubing.html">Speedcubing guide</a> to learn how to get fast, and keep track of your progress with the <a href="timer.html">Timer</a>.</p>
+<div class="callout"><strong>How to use the diagrams:</strong> tap or hover over any move in an algorithm to see the cube right after that move. Tap a cube picture to watch the whole algorithm in 3D. Grey stickers are pieces you can ignore for now.</div>
+
+<h2 id="step1" data-short="1 · Cross">Step 1 – The White Cross</h2>
+<p>Before you start, there are two things worth knowing:</p>
+<ul>
+<li><strong>The centres never move.</strong> Each centre only spins in place, so the face with the white centre is always the white face, and so on. That means the cube is really just 8 corner pieces and 12 edge pieces moving around 6 fixed centres.</li>
+<li><strong>You solve layers, not faces.</strong> Each piece has fixed colours. The white-green edge always has one white sticker and one green sticker, so when you put it on the white face you are also starting the green face. Finishing the white face really means finishing the whole top layer.</li>
+</ul>
+<p>Hold the cube with the <strong>white centre on top</strong> and keep it that way for Steps 1 and 2. Always starting with white helps you learn what to look for at each stage, and it is what most other guides do too.</p>
+<p>Your first goal is a white cross where the side colour of each edge also matches the centre below it:</p>
+<div class="pics">
+<figure class="pic good" data-show="wcross" data-caption="Correct: side colours match their centres"></figure>
+<figure class="pic bad" data-case="F U F' U' F" data-show="wcross" data-caption="Not yet: green and red edges are swapped"></figure>
+</div>
+<p>The cross is mostly about thinking it through, and it is worth trying on your own first. If you get stuck, here's what to do with the white-green edge in each spot it is likely to be in (the same ideas work for the other three edges; just turn the whole cube so the edge you want is at the front):</p>
+<div class="algs">
+<div class="alg" data-alg="F2" data-show="wcross" data-target="WG" data-caption="Edge on the bottom, white facing down"></div>
+<div class="alg" data-alg="F'" data-show="wcross" data-target="WG" data-caption="Edge in the middle layer"></div>
+<div class="alg" data-alg="D' R F' R'" data-show="wcross" data-target="WG" data-caption="Edge on the bottom, white facing out"></div>
+<div class="alg" data-alg="F U' R U" data-show="wcross" data-target="WG" data-caption="Edge in place but flipped"></div>
+</div>
+<h3>Reading the moves</h3>
+<p>Each letter is a face of the cube:</p>
+<ul>
+<li><strong>U</strong> = Up, <strong>D</strong> = Down</li>
+<li><strong>L</strong> = Left, <strong>R</strong> = Right</li>
+<li><strong>F</strong> = Front, <strong>B</strong> = Back</li>
+</ul>
+<p>A letter on its own means turn that face a quarter turn clockwise. A letter with an apostrophe, like <code>F'</code> ("F prime"), means a quarter turn anticlockwise. A <code>2</code>, like <code>R2</code>, means a half turn. A string of moves like <code>F U' R U</code> is called an <strong>algorithm</strong>, and you do the moves from left to right.</p>
+<p><strong>Clockwise always means as if you were looking straight at that face.</strong> That's easy for F, but it trips people up on D, L, and B. The <a href="notation.html">Notation page</a> has a 3D cube with a button for every move so you can see each one.</p>
+<h3>Two edges swapped?</h3>
+<p>If you've built the cross but two neighbouring edges are in each other's spots, hold them at the front and right and do this. It swaps them without breaking the rest of the cross:</p>
+<div class="algs"><div class="alg" data-alg="F U F' U' F" data-show="wcross" data-target="WG WR"></div></div>
+
+<h2 id="step2" data-short="2 · Corners">Step 2 – The White Corners</h2>
+<p>Next, fill in the four white corners so the whole top layer is done, with the side colours lining up:</p>
+<div class="pics">
+<figure class="pic good" data-show="layer1" data-caption="Correct: first layer finished"></figure>
+<figure class="pic bad" data-case="R' D R F D F'" data-show="layer1" data-caption="Not yet: the front-right corner is twisted"></figure>
+</div>
+<p>Find a white corner in the <strong>bottom</strong> layer. Turn the bottom (D) until the corner sits directly below the spot it belongs in. For example, the white-green-red corner goes below the gap between the green and red centres. Then pick the algorithm that matches where its white sticker is pointing:</p>
+<div class="algs">
+<div class="alg" data-alg="F D F'" data-show="wcross WGR" data-target="WGR" data-caption="White facing front"></div>
+<div class="alg" data-alg="R' D' R" data-show="wcross WGR" data-target="WGR" data-caption="White facing right"></div>
+<div class="alg" data-alg="R' D2 R D R' D' R" data-show="wcross WGR" data-target="WGR" data-caption="White facing down"></div>
+</div>
+<p><strong>Do the easy ones first.</strong> Corners already in the bottom layer are quick to place, and placing them often knocks a wrong top-layer corner down to the bottom for you.</p>
+<p><strong>A white corner stuck in the top layer?</strong> If a white corner is in the wrong top spot, or in the right spot but twisted, hold it at the front-right and do <code>R' D' R</code>. That drops it into the bottom layer (and puts some other piece in its place). Then line it up and use one of the algorithms above.</p>
+<div class="algs">
+<div class="alg" data-alg="R' D R F D F'" data-show="wcross WGR" data-target="WGR" data-caption="Corner in place but twisted: take it out and put it back in one go"></div>
+</div>
+
+<h2 id="step3" data-short="3 · Middle">Step 3 – The Middle Layer</h2>
+<p><strong>Turn the cube upside down</strong> so white is on the bottom and yellow is on top. You'll keep it this way for the rest of the solve. Now you're filling in the four edges of the middle layer:</p>
+<div class="pics"><figure class="pic good" data-setup="z2" data-show="f2l" data-caption="Goal: first two layers done"></figure></div>
+<p>Look in the top layer for an edge with <strong>no yellow</strong> on it. Turn the top (U) until that edge's front sticker matches the centre below it, so it makes an upside-down "T" on the front face. Then check its top sticker: it tells you whether the edge goes to the right or the left.</p>
+<div class="algs">
+<div class="alg" data-setup="z2" data-alg="U R U' R' U' F' U F" data-show="layer1 GO" data-target="GO" data-caption="Top colour matches the right centre: move it right"></div>
+<div class="alg" data-setup="z2" data-alg="U' L' U L U F U' F'" data-show="layer1 GR" data-target="GR" data-caption="Top colour matches the left centre: move it left"></div>
+</div>
+<p>These two are mirror images of each other, and at eight moves they are the longest algorithms in this guide. A good way to remember them: the first half moves the edge away and brings the corner up, the second half puts them back together.</p>
+<h3>No edges in the top layer?</h3>
+<p>Sometimes every top-layer edge has yellow on it, but the middle layer still isn't finished. That means a middle-layer edge is in the wrong slot, or in the right slot but flipped. Hold the bad slot at the front-right and do either algorithm above with a yellow edge. That pops the bad edge up into the top layer, and you can then place it normally.</p>
+<div class="pics"><figure class="pic bad" data-setup="z2" data-case="R U' R' U F' U2 F U F' U2 F" data-show="f2l" data-caption="Front-right edge is in place but flipped"></figure></div>
+<p>For a flipped edge there's also a single algorithm that fixes it directly:</p>
+<div class="algs"><div class="alg" data-setup="z2" data-alg="R U' R' U F' U2 F U F' U2 F" data-show="layer1 middle" data-target="GO"></div></div>
+
+<h2 id="step4" data-short="4 · Yellow cross">Step 4 – The Yellow Cross</h2>
+<p>Now make a yellow cross on top. Only the yellow stickers on the top face matter here; don't worry yet about whether the sides match.</p>
+<div class="pics"><figure class="pic good" data-setup="z2" data-view="oll" data-show="ycross" data-caption="Goal: yellow cross"></figure></div>
+<p>Look at the top face and see which of these four patterns you have (ignore the corners):</p>
+<div class="pics">
+<figure class="pic" data-setup="z2" data-view="oll" data-show="ycross" data-case="F U R U' R' F'" data-caption="L shape"></figure>
+<figure class="pic" data-setup="z2" data-view="oll" data-show="ycross" data-case="F R U R' U' F'" data-caption="Line"></figure>
+<figure class="pic" data-setup="z2" data-view="oll" data-show="ycross" data-case="F R U R' U' F' U2 F U R U' R' F'" data-caption="Dot"></figure>
+<figure class="pic" data-setup="z2" data-view="oll" data-show="ycross" data-caption="Cross (skip ahead!)"></figure>
+</div>
+<p><strong>L shape:</strong> hold it so the two yellow edges point to the back and the left (the L is in the top-left), then:</p>
+<div class="algs"><div class="alg" data-setup="z2" data-view="oll" data-show="ycross" data-alg="F U R U' R' F'"></div></div>
+<p><strong>Line:</strong> hold it horizontally (left to right), then:</p>
+<div class="algs"><div class="alg" data-setup="z2" data-view="oll" data-show="ycross" data-alg="F R U R' U' F'"></div></div>
+<p><strong>Dot:</strong> do either algorithm, and you'll get an L or a line. Then finish with the matching algorithm. <strong>Cross:</strong> you're already done, go to Step 5.</p>
+<div class="callout warn"><strong>Exactly one or three yellow edges up?</strong> That can't happen on a cube that was put together correctly. An edge has been flipped (it popped out and went back in wrong), and no algorithm can fix it. See the <a href="faq.html#unsolvable">FAQ</a> for how to fix it by hand.</div>
+<div class="pics">
+<figure class="pic bad" data-setup="z2" data-view="oll" data-show="ycross" data-swap="7-19" data-caption="Three edges up: unsolvable"></figure>
+<figure class="pic bad" data-setup="z2" data-view="oll" data-show="ycross" data-case="F R U R' U' F' U2 F U R U' R' F'" data-swap="7-19" data-caption="One edge up: unsolvable"></figure>
+</div>
+
+<h2 id="step5" data-short="5 · Yellow edges">Step 5 – Match the Yellow Edges</h2>
+<p>Now line the cross edges up with their side centres:</p>
+<div class="pics"><figure class="pic good" data-setup="z2" data-view="ll" data-show="f2l ycross" data-caption="Goal: all four edges match"></figure></div>
+<p>Turn the top layer until <strong>at least two</strong> edges match their centres. You'll end up in one of these situations:</p>
+<ul>
+<li><strong>Two matching edges next to each other</strong> (the other two need swapping): hold the cube so the two matching edges are at the <strong>back and left</strong>, then do the algorithm below.</li>
+<li><strong>Two matching edges opposite each other</strong>: do the algorithm once from any angle. You'll then have two matching edges next to each other, so do it again as described above.</li>
+<li><strong>All four match</strong>: move on to Step 6.</li>
+</ul>
+<div class="algs"><div class="alg" data-setup="z2" data-view="ll" data-show="f2l ycross" data-alg="U R U R' U R U2 R'" data-caption="Swaps the front and right edges"></div></div>
+
+<h2 id="step6" data-short="6 · Place corners">Step 6 – Put the Yellow Corners in Place</h2>
+<p>This step puts every top corner in the right <em>position</em>. They don't need to be facing the right way yet.</p>
+<p>A corner is in the right position when it sits between the three centres that match its colours, even if it is twisted. Look at all four top corners:</p>
+<ul>
+<li><strong>All four in place:</strong> go to Step 7.</li>
+<li><strong>Exactly one in place:</strong> turn the <em>whole cube</em> so that corner is at the front-right-top (we'll call this the <strong>FRU corner</strong>), then do the algorithm below. Check again; you might need to do it a second time.</li>
+<li><strong>None in place:</strong> do the algorithm from any angle. You'll then have one in place, so carry on as above.</li>
+</ul>
+<div class="algs"><div class="alg" data-setup="z2" data-view="pll" data-alg="U R U' L' U R' U' L" data-caption="Cycles three corners, keeps the FRU corner where it is"></div></div>
+<p>If you find exactly two or three corners in place, the cube has been put back together wrong. See the <a href="faq.html#unsolvable">FAQ</a>.</p>
+
+<h2 id="step7" data-short="7 · Twist corners">Step 7 – Twist the Yellow Corners</h2>
+<p>The last step! Twist each corner so yellow faces up and the cube is solved.</p>
+<p>Hold the cube with an <strong>unsolved corner at the FRU position</strong> (front-right-top). Its yellow sticker will be facing either right or front. Then repeat <code>R' D' R D</code> until yellow faces up:</p>
+<div class="algs">
+<div class="alg" data-setup="z2" data-show="ycross ycorners" data-alg="(R' D' R D) (R' D' R D)" data-caption="Yellow facing right: do it twice"></div>
+<div class="alg" data-setup="z2" data-show="ycross ycorners" data-alg="(R' D' R D) (R' D' R D) (R' D' R D) (R' D' R D)" data-caption="Yellow facing front: do it four times"></div>
+</div>
+<div class="callout warn"><strong>Don't panic when the bottom layers look scrambled.</strong> That's normal and expected. As long as you only turn the top layer between corners, the bottom fixes itself when the last corner is done.</div>
+<p>Once that corner is yellow side up:</p>
+<ol>
+<li>Turn <strong>only the top layer</strong> (U or U') to bring the next unsolved corner to the FRU spot. <strong>Don't turn the whole cube</strong>, it's tempting, but it will mess everything up.</li>
+<li>Repeat <code>R' D' R D</code> until that corner's yellow faces up.</li>
+<li>Keep going until every top corner is yellow side up. Then turn the top layer once more to line it up, and you're done!</li>
+</ol>
+<h3 id="example">Watch an example</h3>
+<p>Here's a complete Step 7 with three corners to twist. Press play, or step through it one move at a time.</p>
+<div class="player-box" data-player="(R' D' R D) (R' D' R D) U' (R' D' R D) (R' D' R D) U' (R' D' R D) (R' D' R D) U2" data-setup="z2"></div>
+<p>Still stuck? The <a href="faq.html#step7">FAQ</a> covers the most common Step 7 mistakes.</p>
+
+<h2 id="next" data-short="What next?">What next?</h2>
+<p>Congratulations, you've solved the Rubik's Cube! Most people who pick one up never get this far.</p>
+<p>The best thing to do now is keep practising. Your first solves might take several minutes, but with repetition the steps become automatic and your times drop fast. Use the <a href="timer.html">Timer</a> to watch yourself improve.</p>
+<p>Once you can solve it every time, and your times are around two minutes, try the <a href="speedcubing.html">Speedcubing guide</a>. You can learn it bit by bit and keep using these beginner steps for anything you haven't learned yet.</p>
+</main>
+</body>
+</html>
