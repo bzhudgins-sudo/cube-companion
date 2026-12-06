@@ -214,10 +214,33 @@
   }
 
   /* ---------- service worker ---------- */
+  function showUpdateBanner() {
+    if (document.querySelector('.sw-update')) return;
+    var bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'sw-update';
+    bar.setAttribute('role', 'status');
+    bar.textContent = 'Update available — tap to refresh';
+    bar.addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(bar);
+  }
   function registerSW() {
-    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('sw.js').catch(function () { });
-    }
+    if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'cc-update' && navigator.serviceWorker.controller) showUpdateBanner();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdateBanner();
+      reg.addEventListener('updatefound', function () {
+        var sw = reg.installing; if (!sw) return;
+        sw.addEventListener('statechange', function () {
+          if (sw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner();
+        });
+      });
+      var check = function () { try { reg.update(); } catch (err) { } };
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+      window.addEventListener('pageshow', check);
+    }).catch(function () { });
   }
 
   document.addEventListener('DOMContentLoaded', function () {

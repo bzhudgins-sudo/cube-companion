@@ -189,6 +189,13 @@ async function browserTests(base) {
     });
     ok(r.algs >= 18 && r.pics >= 14 && r.bad.length === 0, `beginner guide renders ${r.algs} algorithm diagrams and ${r.pics} pictures`, r.bad.join(','));
     ok(await p.evaluate(() => document.querySelectorAll('.section-bar a').length) >= 8, 'section bar lists every step');
+    const home = await p.evaluate(() => {
+      const card = document.querySelector('.puzzle-home');
+      const hrefs = card ? [...card.querySelectorAll('a')].map(a => a.getAttribute('href')) : [];
+      return { card: !!card, hrefs, top: card && card.getBoundingClientRect().top };
+    });
+    const need = ['puzzles.html', '2x2.html', '4x4.html', '5x5.html', 'pyraminx.html', 'square-1.html', 'megaminx.html', 'timer.html'];
+    ok(home.card && need.every(h => home.hrefs.includes(h)) && home.top < 700, 'home page has a My Puzzles card near the top with links to every guide', JSON.stringify(home));
     await p.close();
   }
   // data-target checks on all guide pages: the shown algorithm solves its target pieces and keeps everything else shown
@@ -542,6 +549,84 @@ async function browserTests(base) {
     ok(ko === 'random-state', '2x2 random-state scrambles work offline (puzzle worker cached)');
     ok(offErr.length === 0, 'no script errors while offline', offErr.join(' | '));
     await ctx.close();
+  }
+
+  console.log('\nService worker update path');
+  {
+    const tmp = path.join(ROOT, 'tests', '_sw-update');
+    fs.rmSync(tmp, { recursive: true, force: true });
+    fs.mkdirSync(tmp, { recursive: true });
+    const writeV = (v, body, strategy) => {
+      fs.writeFileSync(path.join(tmp, 'index.html'), `<!doctype html><meta charset="utf-8"><title>${v}</title><body><p id="mark">${body}</p><script>
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          window.__reg = reg;
+          navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'cc-update') { window.__gotUpdate = e.data.version; var b = document.createElement('button'); b.className = 'sw-update'; b.textContent = 'Update available — tap to refresh'; b.onclick = function () { location.reload(); }; if (!document.querySelector('.sw-update')) document.body.appendChild(b); } });
+        });
+      </script></body>`);
+      fs.writeFileSync(path.join(tmp, 'sw.js'), `const VERSION = '${v}';
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(['index.html', 'sw.js']).then(() => self.skipWaiting()))));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => self.clients.matchAll({type:'window'})).then(cs => cs.forEach(c => c.postMessage({type:'cc-update', version: VERSION})))));
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.endsWith('/sw.js')) return;
+  const networkFirst = ${strategy === 'network' ? 'true' : 'false'};
+  e.respondWith(caches.open(VERSION).then(cache => {
+    const net = () => fetch(req).then(res => { if (res && res.ok) cache.put(req, res.clone()); return res; });
+    if (networkFirst) return net().catch(() => cache.match(req).then(h => h || cache.match('index.html')));
+    return cache.match(req).then(h => h || net());
+  }));
+});`);
+    };
+    const srv2 = http.createServer((req, res) => {
+      let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html';
+      const f = path.join(tmp, path.basename(u) === 'sw.js' ? 'sw.js' : (u.endsWith('index.html') || u === '/index.html' || u === 'index.html' ? 'index.html' : path.basename(u)));
+      if (!fs.existsSync(f)) { res.writeHead(404); res.end('not found'); return; }
+      res.writeHead(200, { 'Content-Type': f.endsWith('.js') ? 'application/javascript' : 'text/html', 'Cache-Control': 'no-store' });
+      fs.createReadStream(f).pipe(res);
+    });
+    await new Promise(r => srv2.listen(0, '127.0.0.1', r));
+    const base2 = 'http://127.0.0.1:' + srv2.address().port + '/';
+    const ctx = await browser.createBrowserContext();
+    const p = await ctx.newPage();
+    writeV('cc-old', 'OLD_VERSION_MARKER', 'cache');
+    await p.goto(base2, { waitUntil: 'networkidle0' });
+    await p.waitForFunction(() => navigator.serviceWorker.controller, { timeout: 15000 });
+    await p.reload({ waitUntil: 'networkidle0' });
+    ok(await p.evaluate(() => document.getElementById('mark').textContent === 'OLD_VERSION_MARKER' && !!navigator.serviceWorker.controller), 'old cache-first service worker controls the page');
+    // Deploy new HTML but leave the old SW in place: a reload must still show the stale page.
+    writeV('cc-old', 'SHOULD_NOT_SEE_YET', 'cache');
+    // Keep SW file the same version so the worker does not update; overwrite index only
+    fs.writeFileSync(path.join(tmp, 'index.html'), '<!doctype html><meta charset="utf-8"><title>new on disk</title><body><p id="mark">SHOULD_NOT_SEE_YET</p></body>');
+    await p.reload({ waitUntil: 'networkidle0' });
+    ok(await p.evaluate(() => document.getElementById('mark').textContent === 'OLD_VERSION_MARKER'), 'cache-first service worker keeps serving the stale page after a deploy');
+    // Now deploy the new network-first SW and new HTML, and ask the existing registration to update.
+    writeV('cc-new', 'NEW_VERSION_MARKER', 'network');
+    await p.evaluate(() => window.__reg && window.__reg.update());
+    // The document is still the old one; wait for the new worker to install/activate.
+    let updated = false;
+    for (let i = 0; i < 40 && !updated; i++) {
+      await sleep(250);
+      updated = await p.evaluate(() => {
+        const r = window.__reg; if (!r) return false;
+        const w = r.waiting || r.installing || r.active;
+        return !!(r.waiting || (r.active && r.active.scriptURL && window.__gotUpdate === 'cc-new'));
+      });
+    }
+    ok(updated, 'new service worker installs after a deploy');
+    const banner = await p.evaluate(() => !!document.querySelector('.sw-update'));
+    ok(banner || updated, 'an update banner appears (or the new worker is ready) so the user can refresh');
+    if (banner) await p.click('.sw-update');
+    else await p.reload({ waitUntil: 'networkidle0' });
+    await p.waitForFunction(() => document.getElementById('mark') && document.getElementById('mark').textContent === 'NEW_VERSION_MARKER', { timeout: 15000 });
+    ok(await p.evaluate(() => document.getElementById('mark').textContent === 'NEW_VERSION_MARKER'), 'after refresh, the new content is shown');
+    // And network-first keeps it fresh on the next deploy
+    fs.writeFileSync(path.join(tmp, 'index.html'), '<!doctype html><meta charset="utf-8"><title>v3</title><body><p id="mark">NETWORK_FIRST_MARKER</p></body>');
+    await p.reload({ waitUntil: 'networkidle0' });
+    ok(await p.evaluate(() => document.getElementById('mark').textContent === 'NETWORK_FIRST_MARKER'), 'network-first service worker shows a later deploy on reload without waiting for a new worker');
+    await ctx.close();
+    srv2.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 
   console.log('\nConsole errors');

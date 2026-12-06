@@ -284,3 +284,13 @@ h2.mini { font-size: 1.05rem; border: 0; margin: 0 0 8px; padding: 0; }
 .pzs:has(.pz-sq1) { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .puzzle-card .pz { box-shadow: none; padding: 6px; }
 .puzzle-card .pz.pz-sq1 .pz-text { display: none; }
+
+/* ---------- update banner ---------- */
+.sw-update { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 80; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 600; box-shadow: var(--shadow); cursor: pointer; max-width: calc(100% - 24px); white-space: nowrap; }
+.sw-update:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- home-page puzzle card ---------- */
+.puzzle-home { margin: 1.1em 0 1.4em; }
+.puzzle-home h3 { margin: 0 0 .35em; font-size: 1.15rem; }
+.puzzle-home p { margin: 0 0 .7em; }
+.puzzle-home .pc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
